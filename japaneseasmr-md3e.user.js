@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Japanese ASMR — Material 3 Expressive Theme
 // @namespace    https://japaneseasmr.com/
-// @version      1.1.1
+// @version      1.1.2
 // @description  为 Japanese ASMR 提供符合 Google Material 3 Expressive (MD3E) 规范的桌面端与移动端自适应界面风格与交互体验，支持全局与详情页独立配色、社团/CV 索引增强与分类归档美化。
 // @author       Antigravity
 // @match        https://japaneseasmr.com/*
@@ -670,7 +670,7 @@ a, button, [role="button"], .md3e-ripple-host, li.site-archive-post {
 #jp-desc,
 #englishDesc,
 .comments-area .comment-body {
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .entry-content iframe,
 .entry-content table,
@@ -1360,7 +1360,6 @@ h1.archives-title::after,
   background: var(--md-sys-color-tertiary-container) !important;
   color: var(--md-sys-color-on-tertiary-container) !important;
   border-color: transparent !important;
-  border-radius: var(--md-sys-shape-corner-full);
 }
 .md3e-dir-jump-chip svg {
   width: 15px;
@@ -2695,6 +2694,8 @@ body.single-post h1.page-title {
   border-top-left-radius: 14px;
   border-bottom-left-radius: 14px;
   width: 96px;
+  white-space: nowrap;
+  overflow-wrap: normal;
 }
 #plyr-chapter-playlist td:last-child,
 #basic-chapter-playlist td:last-child {
@@ -2712,6 +2713,8 @@ body.single-post h1.page-title {
   font-variant-numeric: tabular-nums;
   font-size: 0.78rem;
   font-weight: 700;
+  white-space: nowrap;
+  overflow-wrap: normal;
 }
 #plyr-chapter-playlist tr.md3e-chapter-active td.start_time a,
 #basic-chapter-playlist tr.md3e-chapter-active td.start_time a {
