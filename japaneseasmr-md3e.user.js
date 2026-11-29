@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Japanese ASMR — Material 3 Expressive Theme
 // @namespace    https://japaneseasmr.com/
-// @version      1.1.0
+// @version      1.1.1
 // @description  为 Japanese ASMR 提供符合 Google Material 3 Expressive (MD3E) 规范的桌面端与移动端自适应界面风格与交互体验，支持全局与详情页独立配色、社团/CV 索引增强与分类归档美化。
 // @author       Antigravity
 // @match        https://japaneseasmr.com/*
@@ -1352,6 +1352,7 @@ h1.archives-title::after,
   font-size: 0.82rem;
   font-weight: 600;
   white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   transition: background-color var(--md-sys-motion-effects-fast), color var(--md-sys-motion-effects-fast), border-radius var(--md-sys-motion-spring-fast-spatial), transform var(--md-sys-motion-spring-fast-spatial);
 }
@@ -1385,6 +1386,7 @@ h1.archives-title::after,
   font-size: 0.85rem;
   font-weight: 600;
   white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   transition: background-color var(--md-sys-motion-effects-fast), border-radius var(--md-sys-motion-spring-fast-spatial), color var(--md-sys-motion-effects-fast), transform var(--md-sys-motion-spring-fast-spatial);
 }
@@ -1870,6 +1872,7 @@ html[data-md3e-density="list"] .md3e-card-media {
   font-size: 0.78rem;
   font-weight: 700;
   white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   transition: background-color var(--md-sys-motion-effects-fast), color var(--md-sys-motion-effects-fast), border-radius var(--md-sys-motion-spring-fast-spatial);
 }
@@ -3200,6 +3203,7 @@ p.post-meta.post-tags a.md3e-tag-hidden {
 .md3e-fab-main {
   width: 56px;
   height: 56px;
+  padding: 0 !important;
   border: none !important;
   border-radius: 18px;
   background: var(--md-sys-color-primary-container) !important;
@@ -3221,6 +3225,7 @@ p.post-meta.post-tags a.md3e-tag-hidden {
   width: 24px;
   height: 24px;
   fill: currentColor;
+  flex-shrink: 0;
 }
 
 /* --- Settings Modal Sheet --- */
@@ -3659,10 +3664,15 @@ p.post-meta.post-tags a.md3e-tag-hidden {
   .md3e-archive-bar-row {
     gap: 8px;
   }
+  .md3e-chip-strip {
+    width: 100%;
+    flex: 1 1 100%;
+    gap: 6px;
+  }
   .md3e-filter-chip {
     height: 34px;
-    padding: 0 12px;
-    font-size: 0.82rem;
+    padding: 0 11px;
+    font-size: 0.8rem;
   }
   .md3e-dir-jump-chip {
     height: 32px;
