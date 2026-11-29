@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Japanese ASMR — Material 3 Expressive Theme
 // @namespace    https://japaneseasmr.com/
-// @version      1.1.2
+// @version      1.1.3
 // @description  为 Japanese ASMR 提供符合 Google Material 3 Expressive (MD3E) 规范的桌面端与移动端自适应界面风格与交互体验，支持全局与详情页独立配色、社团/CV 索引增强与分类归档美化。
 // @author       Antigravity
 // @match        https://japaneseasmr.com/*
@@ -4421,6 +4421,20 @@ p.post-meta.post-tags a.md3e-tag-hidden {
         });
     }
 
+    function localizeSidebarWidgets() {
+        const titleMap = {
+            'more like this': '相关推荐',
+            'featured posts': '精选推荐'
+        };
+        document.querySelectorAll('.site-column-aside .widget .widget-title').forEach((el) => {
+            const raw = (el.textContent || '').trim();
+            const mapped = titleMap[raw.toLowerCase()];
+            if (mapped && el.textContent !== mapped) {
+                el.textContent = mapped;
+            }
+        });
+    }
+
     // =========================================================================
     // 5. Global Shell: MD3E Top App Bar, Integrated Search, Menus & Drawer
     // =========================================================================
@@ -6046,7 +6060,131 @@ p.post-meta.post-tags a.md3e-tag-hidden {
             if (prevP && /Random post/i.test(prevP.textContent)) prevP.style.display = 'none';
         }
 
+        localizeCommentsArea();
         applyThemeAttributes();
+    }
+
+    function formatCommentDateLabel(text) {
+        const clean = (text || '').trim();
+        const months = {
+            january: 1, jan: 1,
+            february: 2, feb: 2,
+            march: 3, mar: 3,
+            april: 4, apr: 4,
+            may: 5,
+            june: 6, jun: 6,
+            july: 7, jul: 7,
+            august: 8, aug: 8,
+            september: 9, sep: 9, sept: 9,
+            october: 10, oct: 10,
+            november: 11, nov: 11,
+            december: 12, dec: 12
+        };
+        const m = clean.match(/^([A-Za-z]+)\s+(\d{1,2}),\s+(\d{4})(?:\s+at\s+(\d{1,2}:\d{2}(?:\s*[ap]m)?))?$/i);
+        if (m && months[m[1].toLowerCase()]) {
+            const monthNum = months[m[1].toLowerCase()];
+            const dayNum = parseInt(m[2], 10);
+            const timePart = m[4] ? ` ${m[4].trim()}` : '';
+            return `${m[3]}年${monthNum}月${dayNum}日${timePart}`;
+        }
+        return clean;
+    }
+
+    function localizeCommentsArea() {
+        const commentsRoot = document.querySelector('#ilovewp-comments, .comments-area');
+        if (!commentsRoot) return;
+
+        const cancelLink = commentsRoot.querySelector('#cancel-comment-reply-link');
+        if (cancelLink && /^cancel reply$/i.test((cancelLink.textContent || '').trim())) {
+            cancelLink.textContent = '取消回复';
+        }
+
+        const replyTitle = commentsRoot.querySelector('#reply-title');
+        if (replyTitle) {
+            replyTitle.childNodes.forEach((node) => {
+                if (node.nodeType === Node.TEXT_NODE) {
+                    const txt = node.textContent.trim();
+                    const m = txt.match(/^Leave a Reply(?:\s+to\s+(.+))?$/i);
+                    if (m) {
+                        node.textContent = m[1] ? `回复 ${m[1]} ` : '发表评论 ';
+                    }
+                }
+            });
+        }
+
+        const commentLabel = commentsRoot.querySelector('#commentform label[for="comment"]');
+        if (commentLabel && /^comment$/i.test((commentLabel.textContent || '').trim())) {
+            commentLabel.textContent = '评论内容';
+        }
+
+        const commentTextarea = commentsRoot.querySelector('#commentform textarea#comment');
+        if (commentTextarea) {
+            const ph = (commentTextarea.getAttribute('placeholder') || '').trim();
+            if (/^your comment will be published after moderation\.?$/i.test(ph)) {
+                commentTextarea.setAttribute('placeholder', '您的评论将在审核后发布');
+            }
+        }
+
+        const authorLabel = commentsRoot.querySelector('#commentform label[for="author"]');
+        if (authorLabel && /^name$/i.test((authorLabel.textContent || '').trim())) {
+            authorLabel.textContent = '昵称';
+        }
+
+        const submitBtn = commentsRoot.querySelector('#commentform input[type="submit"], #commentform #submit');
+        if (submitBtn && /^post comment$/i.test((submitBtn.value || '').trim())) {
+            submitBtn.value = '发表评论';
+        }
+
+        const commentsTitle = commentsRoot.querySelector('.comments-title');
+        if (commentsTitle) {
+            const rawTitle = (commentsTitle.textContent || '').trim();
+            const countMatch = rawTitle.match(/^(\d+)\s+comments?$/i);
+            const thoughtMatch = rawTitle.match(/^(\d+|one)\s+thoughts?\s+on/i);
+            if (countMatch) {
+                commentsTitle.textContent = `${countMatch[1]} 条评论`;
+            } else if (/^(no comments|0 comments)$/i.test(rawTitle)) {
+                commentsTitle.textContent = '暂无评论';
+            } else if (thoughtMatch) {
+                const n = thoughtMatch[1].toLowerCase() === 'one' ? '1' : thoughtMatch[1];
+                commentsTitle.textContent = `${n} 条评论`;
+            }
+        }
+
+        commentsRoot.querySelectorAll('.comment-metadata time, .comment-meta time').forEach((timeEl) => {
+            const formatted = formatCommentDateLabel(timeEl.textContent);
+            if (formatted && timeEl.textContent.trim() !== formatted) {
+                timeEl.textContent = formatted;
+            }
+        });
+
+        commentsRoot.querySelectorAll('.comment-reply-link, .reply a').forEach((replyEl) => {
+            if (/^reply$/i.test((replyEl.textContent || '').trim())) {
+                replyEl.textContent = '回复';
+            }
+            const aria = (replyEl.getAttribute('aria-label') || '').trim();
+            if (/^reply to\s+/i.test(aria)) {
+                replyEl.setAttribute('aria-label', aria.replace(/^reply to\s+/i, '回复 '));
+            }
+        });
+
+        commentsRoot.querySelectorAll('.comment-awaiting-moderation').forEach((modEl) => {
+            if (/awaiting moderation/i.test(modEl.textContent || '')) {
+                modEl.textContent = '您的评论正在等待审核。';
+            }
+        });
+
+        const navScreenText = commentsRoot.querySelector('.comment-navigation .screen-reader-text');
+        if (navScreenText && /^comment navigation$/i.test((navScreenText.textContent || '').trim())) {
+            navScreenText.textContent = '评论分页导航';
+        }
+        const prevPage = commentsRoot.querySelector('.comments-navigation a.prev');
+        if (prevPage && /previous/i.test(prevPage.textContent || '')) {
+            prevPage.textContent = '« 上一页';
+        }
+        const nextPage = commentsRoot.querySelector('.comments-navigation a.next');
+        if (nextPage && /next/i.test(nextPage.textContent || '')) {
+            nextPage.textContent = '下一页 »';
+        }
     }
 
     function setupAudioControlsAndMiniPlayer(hub, postKey, workTitle) {
@@ -6744,6 +6882,7 @@ p.post-meta.post-tags a.md3e-tag-hidden {
             ensureStyleLast();
             applyThemeAttributes();
             cleanupEmptyWidgets();
+            localizeSidebarWidgets();
             buildAppBarAndDrawer();
             enhanceArchivePage();
             enhanceDirectoryPage();
@@ -6758,6 +6897,8 @@ p.post-meta.post-tags a.md3e-tag-hidden {
         window.addEventListener('load', () => {
             ensureStyleLast();
             cleanupEmptyWidgets();
+            localizeSidebarWidgets();
+            localizeCommentsArea();
             markReady();
             setTimeout(() => {
                 if (styleOrderObserver) {
