@@ -422,8 +422,8 @@ html[data-md3e-hide-ads="true"] [id^="ai_widget"] { display: none !important; }
     const MD3E_CSS = `
 /* --- MD3E Fonts & Root Tokens --- */
 :root {
-  --md-sys-typescale-font-brand: 'Plus Jakarta Sans', 'Noto Sans JP', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --md-sys-typescale-font-plain: 'Noto Sans JP', 'Noto Sans SC', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --md-sys-typescale-font-brand: 'Plus Jakarta Sans', 'Noto Sans SC', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --md-sys-typescale-font-plain: 'Noto Sans SC', 'Noto Sans JP', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   /* Expressive Spring Physics */
   --md-sys-motion-spring-fast-spatial: 320ms cubic-bezier(0.34, 1.42, 0.64, 1);
@@ -3014,10 +3014,21 @@ p.post-meta.post-tags a.md3e-tag-hidden {
 .comments-area .reply {
   margin-top: 8px !important;
 }
+.comments-area #reply-title:has(#cancel-comment-reply-link[style*="display:none"]),
+.comments-area #reply-title:has(#cancel-comment-reply-link[style*="display: none"]) {
+  margin: 0 !important;
+  min-height: 0 !important;
+}
+.comments-area .reply a,
+.comments-area .comment-reply-link {
+  display: inline-flex !important;
+}
+#cancel-comment-reply-link {
+  display: inline-flex;
+}
 .comments-area .reply a,
 .comments-area .comment-reply-link,
 #cancel-comment-reply-link {
-  display: inline-flex !important;
   align-items: center !important;
   padding: 4px 12px !important;
   border-radius: var(--md-sys-shape-corner-full) !important;
@@ -4213,7 +4224,7 @@ p.post-meta.post-tags a.md3e-tag-hidden {
         const link = document.createElement('link');
         link.id = 'md3e-google-fonts';
         link.rel = 'stylesheet';
-        link.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+        link.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&family=Noto+Sans+JP:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
         document.head.appendChild(link);
     }
 
