@@ -10,6 +10,8 @@
 
 </div>
 
+[🖼️ 预览](#预览)
+
 [📦 安装](#安装)
 
 [⚙ 设置](#设置)
@@ -25,6 +27,12 @@
 [🔒 隐私声明](#隐私声明)
 
 [📄 开源许可](#开源许可)
+
+# 预览
+
+<div align="center">
+  <img src="https://cdn.jsdelivr.net/gh/Jenision/japaneseasmr-md3e@main/assets/preview.png" alt="Japanese ASMR MD3E 预览图" width="100%" />
+</div>
 
 # 安装
 需要浏览器装有 [Tampermonkey](https://tampermonkey.net/) 或 [Violentmonkey](https://violentmonkey.github.io/) 插件，下方表格中挑一个链接安装。
