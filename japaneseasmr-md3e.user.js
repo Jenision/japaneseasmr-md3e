@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Japanese ASMR — Material 3 Expressive Theme
 // @namespace    https://japaneseasmr.com/
-// @version      1.1.3
+// @version      1.1.4
 // @description  为 Japanese ASMR 提供符合 Google Material 3 Expressive (MD3E) 规范的桌面端与移动端自适应界面风格与交互体验，支持全局与详情页独立配色、社团/CV 索引增强与分类归档美化。
 // @author       Antigravity
 // @match        https://japaneseasmr.com/*
@@ -1456,6 +1456,102 @@ h1.archives-title::after,
   width: 17px;
   height: 17px;
   fill: currentColor;
+}
+
+/* --- Archive Empty State Card --- */
+.md3e-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  padding: 52px 24px;
+  background: var(--md-sys-color-surface-container-low) !important;
+  color: var(--md-sys-color-on-surface) !important;
+  border-radius: var(--md-sys-shape-corner-xl);
+  border: 1px solid var(--md-sys-color-outline-variant);
+}
+.md3e-empty-state-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  margin-bottom: 4px;
+}
+.md3e-empty-state-icon svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+}
+.md3e-empty-state-title {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  font-family: var(--md-sys-typescale-font-brand) !important;
+  font-size: clamp(1.08rem, 1.8vw, 1.28rem) !important;
+  font-weight: 800 !important;
+  color: var(--md-sys-color-on-surface) !important;
+  line-height: 1.35 !important;
+}
+.md3e-empty-state-desc {
+  margin: 0 !important;
+  max-width: 460px;
+  font-size: 0.9rem !important;
+  line-height: 1.65 !important;
+  color: var(--md-sys-color-on-surface-variant) !important;
+}
+.md3e-empty-state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+.md3e-empty-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 20px;
+  border-radius: var(--md-sys-shape-corner-full);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--md-sys-motion-expressive-fast), filter var(--md-sys-motion-expressive-fast), background-color var(--md-sys-motion-expressive-fast);
+}
+.md3e-empty-btn-primary {
+  background: var(--md-sys-color-primary) !important;
+  color: var(--md-sys-color-on-primary) !important;
+}
+.md3e-empty-btn-primary:hover {
+  filter: brightness(1.06);
+}
+.md3e-empty-btn-tonal {
+  background: var(--md-sys-color-secondary-container) !important;
+  color: var(--md-sys-color-on-secondary-container) !important;
+}
+.md3e-empty-btn-tonal:hover {
+  filter: brightness(0.96);
+}
+@media (max-width: 640px) {
+  .md3e-empty-state {
+    padding: 36px 18px;
+  }
+  .md3e-empty-state-actions {
+    width: 100%;
+  }
+  .md3e-empty-btn {
+    flex: 1 1 auto;
+  }
 }
 
 /* --- Archive Grid & Cards --- */
@@ -4877,8 +4973,11 @@ p.post-meta.post-tags a.md3e-tag-hidden {
         ];
     }
 
-    function extractArchiveContext(archiveList) {
-        const colWrapper = archiveList.closest('.site-column-wrapper');
+    function extractArchiveContext(container) {
+        if (!container) return null;
+        const colWrapper = (container.classList && container.classList.contains('site-column-wrapper'))
+            ? container
+            : container.closest('.site-column-wrapper');
         if (!colWrapper) return null;
 
         const titleEl = colWrapper.querySelector(':scope > h1.archives-title');
@@ -4926,18 +5025,117 @@ p.post-meta.post-tags a.md3e-tag-hidden {
         return { title, desc, sortItems };
     }
 
+    function buildArchiveEmptyState(curPath, curQuery, activeSortLabel) {
+        const cleanPath = (curPath || '/').replace(/\/page\/\d+\/?$/, '/');
+        const basePath = cleanPath.endsWith('/') ? cleanPath : `${cleanPath}/`;
+        const baseUrl = `${window.location.origin}${basePath}`;
+        const searchTerm = (curQuery.get('s') || '').trim();
+        const curOrderby = (curQuery.get('orderby') || '').toLowerCase();
+        const curDate = (curQuery.get('date') || '').toLowerCase();
+
+        let iconHtml = ICONS.search;
+        let titleText = '当前筛选条件下暂无作品';
+        let descText = '该分类或排序条件暂时没有可展示的作品，可以切换其他排序方式或返回首页。';
+        let actions = [
+            { label: '返回最新作品', href: 'https://japaneseasmr.com/', primary: true },
+            { label: '查看本月热门', href: 'https://japaneseasmr.com/?orderby=post_views&order=desc&date=month', primary: false }
+        ];
+
+        if (searchTerm) {
+            iconHtml = ICONS.search;
+            titleText = '未找到相关作品';
+            descText = `没有找到与「${searchTerm}」匹配的作品，请尝试更换关键词或浏览全站最新作品。`;
+        } else if (curOrderby === 'post_views' && curDate) {
+            const fallbackLabel = localizeSortLabel('', window.location.href).label;
+            const sortName = activeSortLabel || fallbackLabel || '当前榜单';
+            iconHtml = ICONS.calendar;
+            titleText = `「${sortName}」暂无作品`;
+            descText = '原站在该时间范围内暂时没有可展示的作品，可以切换到更长时间范围的热门榜单或查看最新作品。';
+            actions = [];
+            if (curDate !== 'month') {
+                actions.push({ label: '查看本月热门', href: `${baseUrl}?orderby=post_views&order=desc&date=month`, primary: true });
+            } else {
+                actions.push({ label: '查看年度热门', href: `${baseUrl}?orderby=post_views&order=desc&date=year`, primary: true });
+            }
+            actions.push({ label: '查看总榜热门', href: `${baseUrl}?orderby=post_views&order=desc`, primary: false });
+            actions.push({ label: '返回最新作品', href: baseUrl, primary: false });
+        }
+
+        const box = document.createElement('section');
+        box.id = 'md3e-empty-state';
+        box.className = 'md3e-empty-state';
+        box.setAttribute('aria-live', 'polite');
+
+        const iconWrap = document.createElement('div');
+        iconWrap.className = 'md3e-empty-state-icon';
+        iconWrap.setAttribute('aria-hidden', 'true');
+        iconWrap.innerHTML = iconHtml;
+
+        const titleEl = document.createElement('h2');
+        titleEl.className = 'md3e-empty-state-title';
+        titleEl.textContent = titleText;
+
+        const descEl = document.createElement('p');
+        descEl.className = 'md3e-empty-state-desc';
+        descEl.textContent = descText;
+
+        const actionsWrap = document.createElement('div');
+        actionsWrap.className = 'md3e-empty-state-actions';
+        actions.forEach((act) => {
+            const a = document.createElement('a');
+            a.className = `md3e-empty-btn ${act.primary ? 'md3e-empty-btn-primary' : 'md3e-empty-btn-tonal'}`;
+            a.href = act.href;
+            a.textContent = act.label;
+            attachRipple(a);
+            actionsWrap.appendChild(a);
+        });
+
+        box.appendChild(iconWrap);
+        box.appendChild(titleEl);
+        box.appendChild(descEl);
+        box.appendChild(actionsWrap);
+        return box;
+    }
+
     function enhanceArchivePage() {
         const archiveList = document.querySelector('ul.site-archive-posts');
-        if (!archiveList) return;
-
-        const archiveCtx = extractArchiveContext(archiveList);
         const curPath = window.location.pathname || '/';
         const curQuery = new URLSearchParams(window.location.search);
-        const isHomepage = curPath === '/' || curPath.startsWith('/page/');
+        const searchTerm = (curQuery.get('s') || '').trim();
+        const isSearchPage = !!searchTerm || (document.body && document.body.classList.contains('search'));
+        const isHomepage = (curPath === '/' || curPath.startsWith('/page/')) && !isSearchPage;
+
+        if (!archiveList) {
+            const isNonArchivePage = isDetailPage()
+                || (document.body && (document.body.classList.contains('single') || document.body.classList.contains('page')))
+                || !!document.querySelector('.tag-groups-cloud');
+            const isArchiveRoute = isHomepage
+                || isSearchPage
+                || curPath.startsWith('/category/')
+                || curPath.startsWith('/tag/')
+                || curPath.startsWith('/author/')
+                || /^\/\d{4}(\/\d{2})?(\/page\/\d+)?\/?$/.test(curPath)
+                || (document.body && (document.body.classList.contains('archive') || document.body.classList.contains('home')));
+            if (isNonArchivePage || !isArchiveRoute) return;
+        }
+
+        const colWrapper = (archiveList && archiveList.closest('.site-column-wrapper'))
+            || document.querySelector('.site-column-content .site-column-wrapper')
+            || document.querySelector('.site-column-content');
+        if (!archiveList && !colWrapper) return;
+
+        const archiveCtx = extractArchiveContext(archiveList || colWrapper);
+        const effectiveTitle = (archiveCtx && archiveCtx.title)
+            || (isSearchPage ? `搜索：${searchTerm}` : (isHomepage ? '全部作品' : ''));
+        const effectiveDesc = (archiveCtx && archiveCtx.desc) || (isHomepage ? '全站最新与热门榜单' : '');
+        const effectiveSorts = (archiveCtx && archiveCtx.sortItems && archiveCtx.sortItems.length)
+            ? archiveCtx.sortItems
+            : (isHomepage ? buildHomepageSortItems(curQuery) : []);
 
         // Unified 3-Zone Toolbar: (Row 1) List Scopes | Directory Jumps | Density -> (Row 2) Context & Sort Sub-options
-        if (!document.getElementById('md3e-archive-toolbar')) {
-            const toolbar = document.createElement('div');
+        let toolbar = document.getElementById('md3e-archive-toolbar');
+        if (!toolbar) {
+            toolbar = document.createElement('div');
             toolbar.id = 'md3e-archive-toolbar';
             toolbar.className = 'md3e-archive-toolbar';
 
@@ -4945,7 +5143,7 @@ p.post-meta.post-tags a.md3e-tag-hidden {
             barRow.className = 'md3e-archive-bar-row';
 
             const scopeFilters = [
-                { label: '全部', href: 'https://japaneseasmr.com/', match: p => p === '/' || p.startsWith('/page/') },
+                { label: '全部', href: 'https://japaneseasmr.com/', match: (p, q) => (p === '/' || p.startsWith('/page/')) && !(q && q.get('s')) },
                 { label: 'NSFW / R18', href: 'https://japaneseasmr.com/category/rating/maniax/', match: p => p.startsWith('/category/rating/maniax') },
                 { label: 'SFW / 全年齢', href: 'https://japaneseasmr.com/category/rating/sfw/', match: p => p.startsWith('/category/rating/sfw') },
                 { label: 'R-15', href: 'https://japaneseasmr.com/category/rating/r-15/', match: p => p.startsWith('/category/rating/r-15') }
@@ -5020,12 +5218,6 @@ p.post-meta.post-tags a.md3e-tag-hidden {
             toolbar.appendChild(barRow);
 
             // Row 2: Consistent Context + Sort Sub-options for ALL scopes
-            const effectiveTitle = (archiveCtx && archiveCtx.title) || (isHomepage ? '全部作品' : '');
-            const effectiveDesc = (archiveCtx && archiveCtx.desc) || (isHomepage ? '全站最新与热门榜单' : '');
-            const effectiveSorts = (archiveCtx && archiveCtx.sortItems && archiveCtx.sortItems.length)
-                ? archiveCtx.sortItems
-                : (isHomepage ? buildHomepageSortItems(curQuery) : []);
-
             if (effectiveTitle || effectiveSorts.length) {
                 const ctxRow = document.createElement('div');
                 ctxRow.className = 'md3e-archive-context-row';
@@ -5064,11 +5256,28 @@ p.post-meta.post-tags a.md3e-tag-hidden {
                 toolbar.appendChild(ctxRow);
             }
 
-            archiveList.parentNode.insertBefore(toolbar, archiveList);
+            if (archiveList && archiveList.parentNode) {
+                archiveList.parentNode.insertBefore(toolbar, archiveList);
+            } else if (colWrapper) {
+                colWrapper.prepend(toolbar);
+            }
         }
 
-        // Transform Archive Post Cards
-        const cards = archiveList.querySelectorAll('li.site-archive-post');
+        // Transform Archive Post Cards or Render Empty State
+        const cards = archiveList ? archiveList.querySelectorAll('li.site-archive-post') : [];
+        if (cards.length === 0) {
+            if (!document.getElementById('md3e-empty-state')) {
+                const activeSort = effectiveSorts.find(it => it.active);
+                const emptyCard = buildArchiveEmptyState(curPath, curQuery, activeSort ? activeSort.label : '');
+                if (toolbar && toolbar.parentNode) {
+                    toolbar.insertAdjacentElement('afterend', emptyCard);
+                } else if (colWrapper) {
+                    colWrapper.appendChild(emptyCard);
+                }
+            }
+            return;
+        }
+
         cards.forEach((card) => {
             if (card.dataset.md3eCard === '1') return;
             card.dataset.md3eCard = '1';
