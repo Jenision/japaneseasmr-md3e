@@ -1,0 +1,252 @@
+/* MD3E Root Design Tokens, Curated Palettes & Early Anti-FOUC Surface Rules */
+:root {
+  --md-sys-typescale-font-brand: 'Plus Jakarta Sans', 'Noto Sans SC', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --md-sys-typescale-font-plain: 'Noto Sans SC', 'Noto Sans JP', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Expressive Spring Physics */
+  --md-sys-motion-spring-fast-spatial: 320ms cubic-bezier(0.34, 1.42, 0.64, 1);
+  --md-sys-motion-spring-default-spatial: 480ms cubic-bezier(0.28, 1.32, 0.56, 1);
+  --md-sys-motion-effects-fast: 180ms cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-effects-default: 260ms cubic-bezier(0.2, 0, 0, 1);
+
+  /* Expressive Shape Scale */
+  --md-sys-shape-corner-sm: 8px;
+  --md-sys-shape-corner-md: 16px;
+  --md-sys-shape-corner-lg: 24px;
+  --md-sys-shape-corner-xl: 28px;
+  --md-sys-shape-corner-full: 9999px;
+
+  /* Elevation Shadows */
+  --md-sys-elevation-1: 0 1px 3px 1px rgba(0, 0, 0, 0.12), 0 1px 2px 0 rgba(0, 0, 0, 0.20);
+  --md-sys-elevation-2: 0 2px 6px 2px rgba(0, 0, 0, 0.14), 0 1px 2px 0 rgba(0, 0, 0, 0.22);
+  --md-sys-elevation-3: 0 6px 16px 4px rgba(0, 0, 0, 0.16), 0 2px 6px 0 rgba(0, 0, 0, 0.24);
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --md-sys-motion-spring-fast-spatial: 360ms linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
+    --md-sys-motion-spring-default-spatial: 500ms linear(0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%, 0.937 38.1%, 0.968 41.8%, 0.991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001 85.6%, 1);
+  }
+}
+
+/* Palette 1: Sakura Crimson (Default, Light & Dark) */
+html[data-md3e-theme="light"] {
+  --md-sys-color-primary: #b81d3b;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #ffd9de;
+  --md-sys-color-on-primary-container: #40000d;
+  --md-sys-color-secondary: #76565b;
+  --md-sys-color-secondary-container: #ffd9de;
+  --md-sys-color-on-secondary-container: #2c1519;
+  --md-sys-color-tertiary-container: #ffddb9;
+  --md-sys-color-on-tertiary-container: #2b1700;
+  --md-sys-color-error-container: #ffdad6;
+  --md-sys-color-on-error-container: #410002;
+  --md-sys-color-surface: #fff8f8;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #fdf0f1;
+  --md-sys-color-surface-container: #f7eaeb;
+  --md-sys-color-surface-container-high: #f2e4e5;
+  --md-sys-color-surface-container-highest: #ecdee0;
+  --md-sys-color-on-surface: #22191b;
+  --md-sys-color-on-surface-variant: #524345;
+  --md-sys-color-outline: #857375;
+  --md-sys-color-outline-variant: #d7c1c4;
+  --md-sys-color-inverse-surface: #382e2f;
+  --md-sys-color-inverse-on-surface: #ffedee;
+  --md-sys-color-inverse-primary: #ffb2bc;
+  --md-sys-color-scrim: rgba(24, 12, 15, 0.45);
+  --md-sys-color-safe-container: #d3e9d3;
+  --md-sys-color-on-safe-container: #12361a;
+}
+
+html[data-md3e-theme="dark"] {
+  --md-sys-color-primary: #ffb2bc;
+  --md-sys-color-on-primary: #67001b;
+  --md-sys-color-primary-container: #910029;
+  --md-sys-color-on-primary-container: #ffd9de;
+  --md-sys-color-secondary: #e5bdc2;
+  --md-sys-color-secondary-container: #5c3f44;
+  --md-sys-color-on-secondary-container: #ffd9de;
+  --md-sys-color-tertiary-container: #5f411c;
+  --md-sys-color-on-tertiary-container: #ffddb9;
+  --md-sys-color-error-container: #93000a;
+  --md-sys-color-on-error-container: #ffdad6;
+  --md-sys-color-surface: #181113;
+  --md-sys-color-surface-container-lowest: #120c0d;
+  --md-sys-color-surface-container-low: #21191b;
+  --md-sys-color-surface-container: #251d1f;
+  --md-sys-color-surface-container-high: #302829;
+  --md-sys-color-surface-container-highest: #3c3234;
+  --md-sys-color-on-surface: #f0dfe1;
+  --md-sys-color-on-surface-variant: #d7c1c4;
+  --md-sys-color-outline: #9f8c8e;
+  --md-sys-color-outline-variant: #524345;
+  --md-sys-color-inverse-surface: #f0dfe1;
+  --md-sys-color-inverse-on-surface: #382e2f;
+  --md-sys-color-inverse-primary: #b81d3b;
+  --md-sys-color-scrim: rgba(0, 0, 0, 0.62);
+  --md-sys-color-safe-container: #24472c;
+  --md-sys-color-on-safe-container: #c5efc9;
+}
+
+/* Palette 2: Midnight Lavender */
+html[data-md3e-theme="light"][data-md3e-palette="lavender"] {
+  --md-sys-color-primary: #6750a4;
+  --md-sys-color-primary-container: #e9ddff;
+  --md-sys-color-on-primary-container: #22005d;
+  --md-sys-color-secondary: #625b71;
+  --md-sys-color-secondary-container: #e8def8;
+  --md-sys-color-on-secondary-container: #1e192b;
+  --md-sys-color-surface: #fdf8ff;
+  --md-sys-color-surface-container-low: #f7f2fa;
+  --md-sys-color-surface-container: #f1ecf4;
+  --md-sys-color-surface-container-high: #ebe6ee;
+  --md-sys-color-surface-container-highest: #e6e0e9;
+  --md-sys-color-on-surface: #1d1b20;
+  --md-sys-color-outline-variant: #cac4d0;
+}
+html[data-md3e-theme="dark"][data-md3e-palette="lavender"] {
+  --md-sys-color-primary: #cfbcff;
+  --md-sys-color-on-primary: #381e72;
+  --md-sys-color-primary-container: #4f378b;
+  --md-sys-color-on-primary-container: #e9ddff;
+  --md-sys-color-secondary: #cbc2db;
+  --md-sys-color-secondary-container: #4a4458;
+  --md-sys-color-on-secondary-container: #e8def8;
+  --md-sys-color-surface: #141218;
+  --md-sys-color-surface-container-low: #1d1b20;
+  --md-sys-color-surface-container: #211f26;
+  --md-sys-color-surface-container-high: #2b2930;
+  --md-sys-color-surface-container-highest: #36343b;
+  --md-sys-color-on-surface: #e6e1e5;
+  --md-sys-color-on-surface-variant: #cac4d0;
+  --md-sys-color-outline-variant: #49454f;
+}
+
+/* Palette 3: Matcha Sage */
+html[data-md3e-theme="light"][data-md3e-palette="matcha"] {
+  --md-sys-color-primary: #2d6a4f;
+  --md-sys-color-primary-container: #b7f0d2;
+  --md-sys-color-on-primary-container: #002113;
+  --md-sys-color-secondary: #4e6357;
+  --md-sys-color-secondary-container: #d0e8d9;
+  --md-sys-color-on-secondary-container: #0c1f16;
+  --md-sys-color-surface: #f5fbf6;
+  --md-sys-color-surface-container-low: #eff5f0;
+  --md-sys-color-surface-container: #e9efea;
+  --md-sys-color-surface-container-high: #e3e9e4;
+  --md-sys-color-surface-container-highest: #dde4df;
+  --md-sys-color-on-surface: #171d19;
+  --md-sys-color-outline-variant: #bfc9c1;
+}
+html[data-md3e-theme="dark"][data-md3e-palette="matcha"] {
+  --md-sys-color-primary: #9bd4b7;
+  --md-sys-color-on-primary: #003823;
+  --md-sys-color-primary-container: #125138;
+  --md-sys-color-on-primary-container: #b7f0d2;
+  --md-sys-color-secondary: #b5ccbe;
+  --md-sys-color-secondary-container: #374b40;
+  --md-sys-color-on-secondary-container: #d0e8d9;
+  --md-sys-color-surface: #0f1511;
+  --md-sys-color-surface-container-low: #171d19;
+  --md-sys-color-surface-container: #1b211d;
+  --md-sys-color-surface-container-high: #252b27;
+  --md-sys-color-surface-container-highest: #303632;
+  --md-sys-color-on-surface: #dfe4df;
+  --md-sys-color-on-surface-variant: #bfc9c1;
+  --md-sys-color-outline-variant: #404943;
+}
+
+/* Palette 4: Ocean Cobalt */
+html[data-md3e-theme="light"][data-md3e-palette="cobalt"] {
+  --md-sys-color-primary: #1a5fc1;
+  --md-sys-color-primary-container: #d8e2ff;
+  --md-sys-color-on-primary-container: #001a41;
+  --md-sys-color-secondary: #565e71;
+  --md-sys-color-secondary-container: #dae2f9;
+  --md-sys-color-on-secondary-container: #131b2c;
+  --md-sys-color-surface: #f9f9ff;
+  --md-sys-color-surface-container-low: #f2f3fa;
+  --md-sys-color-surface-container: #eceef5;
+  --md-sys-color-surface-container-high: #e6e8ef;
+  --md-sys-color-surface-container-highest: #e1e2e9;
+  --md-sys-color-on-surface: #191b22;
+  --md-sys-color-outline-variant: #c4c6d0;
+}
+html[data-md3e-theme="dark"][data-md3e-palette="cobalt"] {
+  --md-sys-color-primary: #adc6ff;
+  --md-sys-color-on-primary: #002e69;
+  --md-sys-color-primary-container: #004494;
+  --md-sys-color-on-primary-container: #d8e2ff;
+  --md-sys-color-secondary: #bec6dc;
+  --md-sys-color-secondary-container: #3e4759;
+  --md-sys-color-on-secondary-container: #dae2f9;
+  --md-sys-color-surface: #111318;
+  --md-sys-color-surface-container-low: #191b22;
+  --md-sys-color-surface-container: #1e2026;
+  --md-sys-color-surface-container-high: #282a30;
+  --md-sys-color-surface-container-highest: #33353b;
+  --md-sys-color-on-surface: #e2e2e9;
+  --md-sys-color-on-surface-variant: #c4c6d0;
+  --md-sys-color-outline-variant: #44474f;
+}
+
+/* Early Anti-FOUC Surface & Legacy Chrome / Ad Suppression (no blank-screen veil) */
+html[data-md3e-theme],
+html[data-md3e-theme] body {
+  background-color: var(--md-sys-color-surface) !important;
+  background-image: none !important;
+  color: var(--md-sys-color-on-surface) !important;
+  font-family: var(--md-sys-typescale-font-plain);
+  line-height: 1.55;
+  margin: 0;
+  padding: 0;
+  border: none;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  transition: background-color var(--md-sys-motion-effects-default), color var(--md-sys-motion-effects-default);
+}
+
+html[data-md3e-theme] #site-masthead,
+html[data-md3e-theme] .site-section-masthead,
+html[data-md3e-theme] .page-intro-subscribe,
+html[data-md3e-theme] .slicknav_menu,
+.md3e-legacy-hidden {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  overflow: hidden !important;
+}
+
+html[data-md3e-hide-ads="true"] .code-block,
+html[data-md3e-hide-ads="true"] .ai-viewports,
+html[data-md3e-hide-ads="true"] .ai-viewport-0,
+html[data-md3e-hide-ads="true"] .ai-viewport-1,
+html[data-md3e-hide-ads="true"] .ai-viewport-2,
+html[data-md3e-hide-ads="true"] .ai-viewport-3,
+html[data-md3e-hide-ads="true"] .ai-track,
+html[data-md3e-hide-ads="true"] [class*="ai-insert-"],
+html[data-md3e-hide-ads="true"] ins[data-zoneid],
+html[data-md3e-hide-ads="true"] ins[class^="eas"],
+html[data-md3e-hide-ads="true"] .exo-native-widget,
+html[data-md3e-hide-ads="true"] .msg-native-widget,
+html[data-md3e-hide-ads="true"] [id^="ai_widget"],
+html[data-md3e-hide-ads="true"] ul.site-archive-posts > :not(li.site-archive-post) {
+  display: none !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

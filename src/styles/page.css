@@ -1,0 +1,49 @@
+/* Static Content Pages (/info/, /request/, etc.) */
+#site-main .md3e-static-page-card {
+  background: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-xl);
+  padding: 24px 28px;
+}
+html[data-md3e-theme] #site-main .md3e-static-page-card h1.page-title {
+  font-family: var(--md-sys-typescale-font-brand);
+  font-size: clamp(1.32rem, 2.2vw, 1.75rem);
+  font-weight: 800;
+  color: var(--md-sys-color-on-surface);
+  margin: 0 0 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  text-align: left;
+}
+html[data-md3e-theme] #site-main .md3e-static-page-card .entry-content {
+  color: var(--md-sys-color-on-surface);
+  line-height: 1.75;
+}
+html[data-md3e-theme] #site-main .md3e-static-page-card .entry-content :is(h2, h3) {
+  font-family: var(--md-sys-typescale-font-brand);
+  color: var(--md-sys-color-on-surface);
+  font-weight: 800;
+  margin: 20px 0 10px;
+}
+html[data-md3e-theme] #site-main .md3e-static-page-card .entry-content hr {
+  border: none;
+  height: 1px;
+  background: var(--md-sys-color-outline-variant);
+  margin: 18px 0;
+}
+html[data-md3e-theme] #site-main .md3e-static-page-card .entry-content code {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface);
+  font-size: 0.88em;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  #site-main .md3e-static-page-card {
+    padding: 16px;
+    border-radius: 20px;
+  }
+}
