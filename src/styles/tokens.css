@@ -203,7 +203,7 @@ html[data-md3e-theme] body {
   margin: 0;
   padding: 0;
   border: none;
-  overflow-x: clip;
+  overflow-x: clip !important;
   -webkit-text-size-adjust: 100%;
   transition: background-color var(--md-sys-motion-effects-default), color var(--md-sys-motion-effects-default);
 }

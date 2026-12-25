@@ -16,7 +16,10 @@ import {
     injectFonts,
     ensureMobileViewportMeta,
     installRippleDelegation,
-    promoteLazyImages
+    promoteLazyImages,
+    disableLegacyCustomStylesheet,
+    installCustomCssBlocker,
+    onDocumentElementReady
 } from './core/dom.js';
 
 import { buildAppBarAndDrawer, updateAppbarThemeIcon } from './features/shell.js';
@@ -34,10 +37,13 @@ import { enhanceSinglePostPage } from './features/detail/index.js';
 import { localizeCommentsArea } from './features/comments.js';
 import { enhanceStaticPage } from './features/page.js';
 
-// 1. Immediate document-start anti-FOUC bootstrap (tokens + surface + hide legacy header/ads)
-applyThemeAttributes();
+// 1. Immediate document-start anti-FOUC bootstrap + suppress legacy custom.css dark-theme hacks
 watchSystemColorScheme();
-injectStyle('md3e-tokens-css', tokensCss);
+const stopCustomCssBlocker = installCustomCssBlocker();
+onDocumentElementReady(() => {
+    applyThemeAttributes();
+    injectStyle('md3e-tokens-css', tokensCss);
+});
 
 onSettingsChange(() => {
     applyThemeAttributes();
@@ -69,6 +75,7 @@ function injectRouteStyles(route) {
 }
 
 function init() {
+    disableLegacyCustomStylesheet();
     ensureMobileViewportMeta();
     injectFonts();
     installRippleDelegation(document);
@@ -103,6 +110,8 @@ function init() {
     registerTampermonkeyMenu();
 
     window.addEventListener('load', () => {
+        disableLegacyCustomStylesheet();
+        stopCustomCssBlocker();
         ensureStylesLast();
         localizeSidebarWidgets();
         if (route.hasComments) localizeCommentsArea();
@@ -110,6 +119,7 @@ function init() {
     }, { once: true });
 
     window.addEventListener('pageshow', () => {
+        disableLegacyCustomStylesheet();
         ensureStylesLast();
         applyThemeAttributes();
     });

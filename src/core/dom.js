@@ -1,5 +1,26 @@
 const injectedStyleEls = new Map();
 
+export function onDocumentElementReady(cb) {
+    if (typeof document === 'undefined') return;
+    if (document.documentElement) {
+        cb(document.documentElement);
+        return;
+    }
+    if (typeof MutationObserver === 'function') {
+        const obs = new MutationObserver(() => {
+            if (document.documentElement) {
+                obs.disconnect();
+                cb(document.documentElement);
+            }
+        });
+        obs.observe(document, { childList: true });
+    } else {
+        document.addEventListener('DOMContentLoaded', () => {
+            if (document.documentElement) cb(document.documentElement);
+        }, { once: true });
+    }
+}
+
 export function injectStyle(id, cssText) {
     if (typeof document === 'undefined') return null;
     let styleEl = injectedStyleEls.get(id) || document.getElementById(id);
@@ -7,8 +28,15 @@ export function injectStyle(id, cssText) {
         styleEl = document.createElement('style');
         styleEl.id = id;
         styleEl.textContent = cssText;
-        (document.head || document.documentElement).appendChild(styleEl);
         injectedStyleEls.set(id, styleEl);
+        const mountTarget = document.head || document.documentElement;
+        if (mountTarget) {
+            mountTarget.appendChild(styleEl);
+        } else {
+            onDocumentElementReady((rootEl) => {
+                if (!styleEl.parentNode) (document.head || rootEl).appendChild(styleEl);
+            });
+        }
     } else if (styleEl.textContent !== cssText) {
         styleEl.textContent = cssText;
     }
@@ -116,6 +144,57 @@ export async function copyText(text, label, notify) {
     }
 }
 
+function isLegacyCustomStylesheet(link) {
+    if (!link || link.tagName !== 'LINK') return false;
+    const rel = (link.getAttribute('rel') || '').toLowerCase();
+    if (rel && !rel.split(/\s+/).includes('stylesheet')) return false;
+    return link.id === 'custom-style-css' || /\/themes\/podcast\/css\/custom\.css\b/i.test(link.getAttribute('href') || '');
+}
+
+function disableStylesheetLink(link) {
+    link.disabled = true;
+    link.media = 'not all';
+    if (link.sheet) link.sheet.disabled = true;
+    if (link.dataset.md3eCssBlocked !== '1') {
+        link.dataset.md3eCssBlocked = '1';
+        link.addEventListener('load', () => {
+            link.disabled = true;
+            if (link.sheet) link.sheet.disabled = true;
+        }, { once: true });
+    }
+}
+
+export function disableLegacyCustomStylesheet(root = typeof document !== 'undefined' ? document : null) {
+    if (!root || !root.querySelectorAll) return false;
+    let disabledAny = false;
+    root.querySelectorAll('link[rel="stylesheet"]').forEach((link) => {
+        if (isLegacyCustomStylesheet(link)) {
+            disableStylesheetLink(link);
+            disabledAny = true;
+        }
+    });
+    return disabledAny;
+}
+
+export function installCustomCssBlocker() {
+    if (typeof document === 'undefined' || typeof MutationObserver !== 'function') return () => {};
+    disableLegacyCustomStylesheet(document);
+    const observer = new MutationObserver((mutations) => {
+        for (const m of mutations) {
+            for (const node of m.addedNodes) {
+                if (!node || node.nodeType !== 1) continue;
+                if (isLegacyCustomStylesheet(node)) {
+                    disableStylesheetLink(node);
+                } else if (node.querySelectorAll) {
+                    disableLegacyCustomStylesheet(node);
+                }
+            }
+        }
+    });
+    observer.observe(document, { childList: true, subtree: true });
+    return () => observer.disconnect();
+}
+
 export function promoteLazyImages(root = document) {
     if (!root) return;
     const imgs = Array.from(root.querySelectorAll('img[data-src]')).filter((img) => {
@@ -128,6 +207,12 @@ export function promoteLazyImages(root = document) {
         const ds = img.getAttribute('data-src');
         if (ds && img.getAttribute('src') !== ds) {
             img.setAttribute('src', ds);
+        }
+        const dss = img.getAttribute('data-srcset');
+        if (dss) {
+            img.setAttribute('srcset', dss);
+        } else if ((img.getAttribute('srcset') || '').startsWith('data:')) {
+            img.removeAttribute('srcset');
         }
         const source = img.parentElement && img.parentElement.querySelector('source[data-srcset]');
         if (source) {

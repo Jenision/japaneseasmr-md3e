@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { migrateSettings, createLruStore, DEFAULT_SETTINGS } from '../src/core/store.js';
 import { detectRoute, isDateArchiveUrl, isDetailUrl } from '../src/core/route.js';
 import { formatMonthArchiveLabel, formatCommentDateLabel, localizeSortLabel, localizeTagGroupTitle } from '../src/core/i18n.js';
-import { formatTime, extractRjCode } from '../src/core/dom.js';
+import { formatTime, extractRjCode, disableLegacyCustomStylesheet } from '../src/core/dom.js';
 import { classifyCategoryLink } from '../src/features/archive.js';
 import { getDirectoryBucket } from '../src/features/directory.js';
 import { parseChapterTime, findActiveChapterIdx } from '../src/features/detail/chapters.js';
@@ -97,3 +97,34 @@ test('time, RJ code, bucket, and chapter helpers handle edge cases', () => {
     assert.equal(findActiveChapterIdx(chs, 59.8), 1); // within 0.25s epsilon
     assert.equal(findActiveChapterIdx(chs, 185), 2);
 });
+
+test('disableLegacyCustomStylesheet disables custom.css links while preserving style.css', () => {
+    const makeLink = (id, href) => {
+        const listeners = {};
+        return {
+            tagName: 'LINK',
+            id,
+            disabled: false,
+            media: 'all',
+            sheet: { disabled: false },
+            dataset: {},
+            getAttribute: (name) => (name === 'href' ? href : name === 'rel' ? 'stylesheet' : null),
+            addEventListener: (ev, fn) => { listeners[ev] = fn; },
+            _listeners: listeners
+        };
+    };
+    const customById = makeLink('custom-style-css', '/foo.css');
+    const customByHref = makeLink('other-id', 'https://japaneseasmr.com/wp-content/themes/podcast/css/custom.css?ver=107');
+    const baseStyle = makeLink('podcast-style-css', 'https://japaneseasmr.com/wp-content/themes/podcast/style.css?ver=25');
+    const fakeRoot = { querySelectorAll: () => [customById, customByHref, baseStyle] };
+
+    assert.equal(disableLegacyCustomStylesheet(fakeRoot), true);
+    assert.equal(customById.disabled, true);
+    assert.equal(customById.media, 'not all');
+    assert.equal(customById.sheet.disabled, true);
+    assert.equal(customByHref.disabled, true);
+    assert.equal(customByHref.media, 'not all');
+    assert.equal(baseStyle.disabled, false);
+    assert.equal(baseStyle.media, 'all');
+});
+

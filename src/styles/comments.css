@@ -1,12 +1,12 @@
 /* Comments Area (shared across Single Post pages and /request/, ID-scoped for Light-mode contrast) */
-html[data-md3e-theme] #ilovewp-comments:not(.comments-area) {
+html[data-md3e-theme] #site-main #ilovewp-comments:not(.comments-area) {
   background: transparent !important;
   border: none;
   padding: 0;
   margin-top: 24px;
   box-shadow: none;
 }
-html[data-md3e-theme] #ilovewp-comments.comments-area,
+html[data-md3e-theme] #site-main #ilovewp-comments.comments-area,
 html[data-md3e-theme] #site-main .comments-area {
   background: var(--md-sys-color-surface-container-low) !important;
   color: var(--md-sys-color-on-surface) !important;
@@ -15,13 +15,13 @@ html[data-md3e-theme] #site-main .comments-area {
   padding: 22px 24px;
   margin-top: 20px;
 }
-html[data-md3e-theme] #ilovewp-comments hr {
+html[data-md3e-theme] #site-main #ilovewp-comments hr {
   border: none;
   height: 1px;
   background: var(--md-sys-color-outline-variant);
   margin: 20px 0;
 }
-html[data-md3e-theme] #ilovewp-comments :is(.comments-title, .comment-reply-title, h2, h3) {
+html[data-md3e-theme] #site-main #ilovewp-comments :is(.comments-title, .comment-reply-title, h2, h3) {
   font-family: var(--md-sys-typescale-font-brand);
   color: var(--md-sys-color-on-surface) !important;
   opacity: 1;
@@ -29,7 +29,7 @@ html[data-md3e-theme] #ilovewp-comments :is(.comments-title, .comment-reply-titl
   border: none;
   margin: 0 0 12px;
 }
-html[data-md3e-theme] #ilovewp-comments :is(.comment-list, .commentlist, .children) {
+html[data-md3e-theme] #site-main #ilovewp-comments :is(.comment-list, .commentlist, .children) {
   list-style: none;
   padding-left: 0;
   margin: 14px 0 0;
@@ -37,46 +37,48 @@ html[data-md3e-theme] #ilovewp-comments :is(.comment-list, .commentlist, .childr
   flex-direction: column;
   gap: 12px;
 }
-html[data-md3e-theme] #ilovewp-comments .children {
+html[data-md3e-theme] #site-main #ilovewp-comments .children {
   padding-left: 22px;
   margin-top: 10px;
 }
-html[data-md3e-theme] #ilovewp-comments li.comment {
+html[data-md3e-theme] #site-main #ilovewp-comments li.comment,
+html[data-md3e-theme] #site-main #ilovewp-comments .children .comment {
   background: transparent !important;
   border: none;
+  border-left: none;
   padding: 0;
   margin: 0;
 }
-html[data-md3e-theme] #ilovewp-comments .comment-body,
-html[data-md3e-theme] #ilovewp-comments li.comment:not(:has(.comment-body)) {
+html[data-md3e-theme] #site-main #ilovewp-comments .comment-body,
+html[data-md3e-theme] #site-main #ilovewp-comments li.comment:not(:has(.comment-body)) {
   background: var(--md-sys-color-surface-container) !important;
   border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: 18px;
   padding: 14px 16px;
   color: var(--md-sys-color-on-surface) !important;
 }
-html[data-md3e-theme] #ilovewp-comments :is(.comment-author, .comment-author b, .comment-author .fn, .comment-author cite, .comment-author a) {
+html[data-md3e-theme] #site-main #ilovewp-comments :is(.comment-author, .comment-author b, .comment-author .fn, .comment-author cite, .comment-author a) {
   color: var(--md-sys-color-on-surface) !important;
   font-weight: 700;
   font-style: normal;
   opacity: 1;
   background: transparent !important;
 }
-html[data-md3e-theme] #ilovewp-comments :is(.comment-metadata, .comment-metadata a, .comment-metadata time, .comment-meta a) {
+html[data-md3e-theme] #site-main #ilovewp-comments :is(.comment-metadata, .comment-metadata a, .comment-metadata time, .comment-meta a) {
   color: var(--md-sys-color-primary) !important;
   font-size: 0.78rem;
   font-weight: 600;
   opacity: 1;
   background: transparent !important;
 }
-html[data-md3e-theme] #ilovewp-comments :is(.comment-content, .comment-content p, .comment-body p, .comment-awaiting-moderation) {
+html[data-md3e-theme] #site-main #ilovewp-comments :is(.comment-content, .comment-content p, .comment-body p, .comment-awaiting-moderation) {
   color: var(--md-sys-color-on-surface) !important;
   opacity: 1;
   line-height: 1.65;
   margin: 6px 0 0;
   background: transparent !important;
 }
-html[data-md3e-theme] #ilovewp-comments .reply {
+html[data-md3e-theme] #site-main #ilovewp-comments .reply {
   margin-top: 8px;
 }
 #ilovewp-comments #reply-title:has(#cancel-comment-reply-link[style*="display:none"]),
@@ -84,14 +86,14 @@ html[data-md3e-theme] #ilovewp-comments .reply {
   margin: 0;
   min-height: 0;
 }
-html[data-md3e-theme] #ilovewp-comments :is(.reply a, .comment-reply-link) {
+html[data-md3e-theme] #site-main #ilovewp-comments :is(.reply a, .comment-reply-link) {
   display: inline-flex;
 }
 /* Respect WordPress inline style="display:none" on #cancel-comment-reply-link */
 #cancel-comment-reply-link {
   display: inline-flex;
 }
-html[data-md3e-theme] #ilovewp-comments :is(.reply a, .comment-reply-link, #cancel-comment-reply-link) {
+html[data-md3e-theme] #site-main #ilovewp-comments :is(.reply a, .comment-reply-link, #cancel-comment-reply-link) {
   align-items: center;
   padding: 4px 12px;
   border-radius: var(--md-sys-shape-corner-full);
@@ -103,15 +105,15 @@ html[data-md3e-theme] #ilovewp-comments :is(.reply a, .comment-reply-link, #canc
   text-decoration: none;
   transition: background-color var(--md-sys-motion-effects-fast), color var(--md-sys-motion-effects-fast);
 }
-html[data-md3e-theme] #ilovewp-comments :is(.reply a, .comment-reply-link, #cancel-comment-reply-link):hover {
+html[data-md3e-theme] #site-main #ilovewp-comments :is(.reply a, .comment-reply-link, #cancel-comment-reply-link):hover {
   background: var(--md-sys-color-primary) !important;
   color: var(--md-sys-color-on-primary) !important;
 }
-html[data-md3e-theme] #ilovewp-comments img.avatar {
+html[data-md3e-theme] #site-main #ilovewp-comments img.avatar {
   border-radius: 50%;
   border: 2px solid var(--md-sys-color-outline-variant);
 }
-html[data-md3e-theme] #ilovewp-comments #commentform label {
+html[data-md3e-theme] #site-main #ilovewp-comments #commentform label {
   display: block;
   font-family: var(--md-sys-typescale-font-brand);
   font-size: 0.85rem;
@@ -119,7 +121,7 @@ html[data-md3e-theme] #ilovewp-comments #commentform label {
   color: var(--md-sys-color-on-surface) !important;
   margin-bottom: 6px;
 }
-html[data-md3e-theme] #ilovewp-comments #commentform :is(textarea, input[type="text"]) {
+html[data-md3e-theme] #site-main #ilovewp-comments #commentform :is(textarea, input[type="text"]) {
   width: 100%;
   background: var(--md-sys-color-surface-container-highest) !important;
   color: var(--md-sys-color-on-surface) !important;
@@ -131,15 +133,17 @@ html[data-md3e-theme] #ilovewp-comments #commentform :is(textarea, input[type="t
   outline: none;
   transition: border-color var(--md-sys-motion-effects-fast), background-color var(--md-sys-motion-effects-fast);
 }
-html[data-md3e-theme] #ilovewp-comments #commentform :is(textarea, input)::placeholder {
+html[data-md3e-theme] #site-main #ilovewp-comments #commentform :is(textarea, input)::placeholder {
   color: var(--md-sys-color-on-surface-variant) !important;
   opacity: 0.8;
 }
-html[data-md3e-theme] #ilovewp-comments #commentform :is(textarea, input[type="text"]):focus {
+html[data-md3e-theme] #site-main #ilovewp-comments #commentform :is(textarea, input[type="text"]):focus {
+  border-width: 1.5px;
   border-color: var(--md-sys-color-primary);
   background: var(--md-sys-color-surface-container-lowest) !important;
+  box-shadow: none;
 }
-html[data-md3e-theme] #ilovewp-comments #commentform :is(input[type="submit"], #submit) {
+html[data-md3e-theme] #site-main #ilovewp-comments #commentform :is(input[type="submit"], #submit) {
   height: 42px;
   padding: 0 24px;
   border-radius: var(--md-sys-shape-corner-full);
@@ -148,30 +152,33 @@ html[data-md3e-theme] #ilovewp-comments #commentform :is(input[type="submit"], #
   border: none;
   font-family: var(--md-sys-typescale-font-brand);
   font-weight: 700;
+  line-height: 1.2;
+  opacity: 1;
+  box-shadow: none;
   cursor: pointer;
 }
 
 @media (max-width: 768px) {
-  html[data-md3e-theme] #ilovewp-comments #commentform :is(textarea, input[type="text"]) {
+  html[data-md3e-theme] #site-main #ilovewp-comments #commentform :is(textarea, input[type="text"]) {
     font-size: 16px;
   }
 }
 
 @media (max-width: 640px) {
-  html[data-md3e-theme] #ilovewp-comments.comments-area,
+  html[data-md3e-theme] #site-main #ilovewp-comments.comments-area,
   html[data-md3e-theme] #site-main .comments-area {
     padding: 16px 14px;
     border-radius: 20px;
   }
-  html[data-md3e-theme] #ilovewp-comments .children {
+  html[data-md3e-theme] #site-main #ilovewp-comments .children {
     padding-left: 12px;
   }
-  html[data-md3e-theme] #ilovewp-comments .comment-body,
-  html[data-md3e-theme] #ilovewp-comments li.comment:not(:has(.comment-body)) {
+  html[data-md3e-theme] #site-main #ilovewp-comments .comment-body,
+  html[data-md3e-theme] #site-main #ilovewp-comments li.comment:not(:has(.comment-body)) {
     padding: 12px;
     border-radius: 14px;
   }
-  html[data-md3e-theme] #ilovewp-comments #commentform :is(input[type="submit"], #submit) {
+  html[data-md3e-theme] #site-main #ilovewp-comments #commentform :is(input[type="submit"], #submit) {
     width: 100%;
   }
 }

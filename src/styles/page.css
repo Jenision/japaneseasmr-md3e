@@ -32,6 +32,14 @@ html[data-md3e-theme] #site-main .md3e-static-page-card .entry-content hr {
   background: var(--md-sys-color-outline-variant);
   margin: 18px 0;
 }
+html[data-md3e-theme] #site-main .md3e-static-page-card .entry-content a {
+  color: var(--md-sys-color-primary) !important;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+html[data-md3e-theme] #site-main .md3e-static-page-card .entry-content ul {
+  columns: auto !important;
+}
 html[data-md3e-theme] #site-main .md3e-static-page-card .entry-content code {
   padding: 2px 7px;
   border-radius: 6px;

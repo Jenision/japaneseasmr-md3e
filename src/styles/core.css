@@ -15,9 +15,15 @@ a, button, [role="button"], .md3e-ripple-host, li.site-archive-post {
 
 .entry-content,
 #jp-desc,
+#jp-desc-active,
 #englishDesc,
 .comments-area .comment-body {
   overflow-wrap: break-word;
+}
+
+html[data-md3e-theme] body {
+  font-size: 15px;
+  text-align: left;
 }
 
 html[data-md3e-theme] #site-main .entry-content :is(iframe, table, video) {
@@ -28,6 +34,30 @@ html[data-md3e-theme] a {
   color: var(--md-sys-color-primary);
   text-decoration: none;
   transition: color var(--md-sys-motion-effects-fast);
+}
+
+html[data-md3e-theme] #site-main a {
+  text-decoration: none;
+}
+
+html[data-md3e-theme] #site-main a:focus {
+  font-size: inherit;
+}
+
+html[data-md3e-theme] #site-main button[class*="md3e-"] {
+  opacity: 1;
+  line-height: 1.2;
+  box-shadow: none;
+}
+
+html[data-md3e-theme] #site-main hr {
+  background-color: var(--md-sys-color-outline-variant) !important;
+  border: none;
+  height: 1px;
+}
+
+html[data-md3e-theme] #site-main .page-title-span {
+  color: inherit !important;
 }
 
 html[data-md3e-hide-ads="false"] ul.site-archive-posts > :not(li.site-archive-post) {
@@ -155,7 +185,7 @@ html[data-md3e-theme] #site-main .md3e-filter-chip {
   border-radius: 12px;
   border: 1px solid var(--md-sys-color-outline-variant);
   background: var(--md-sys-color-surface-container-lowest);
-  color: var(--md-sys-color-on-surface-variant);
+  color: var(--md-sys-color-on-surface-variant) !important;
   font-size: 0.85rem;
   font-weight: 600;
   white-space: nowrap;
@@ -165,11 +195,11 @@ html[data-md3e-theme] #site-main .md3e-filter-chip {
 }
 html[data-md3e-theme] #site-main .md3e-filter-chip:hover {
   background: var(--md-sys-color-surface-container-high);
-  color: var(--md-sys-color-on-surface);
+  color: var(--md-sys-color-on-surface) !important;
 }
 html[data-md3e-theme] #site-main .md3e-filter-chip.is-selected {
   background: var(--md-sys-color-secondary-container);
-  color: var(--md-sys-color-on-secondary-container);
+  color: var(--md-sys-color-on-secondary-container) !important;
   border-color: transparent;
   border-radius: var(--md-sys-shape-corner-full);
 }
@@ -191,7 +221,7 @@ html[data-md3e-theme] #site-main .md3e-seg-btn {
   padding: 0 14px;
   border: none;
   background: var(--md-sys-color-surface-container-high);
-  color: var(--md-sys-color-on-surface-variant);
+  color: var(--md-sys-color-on-surface-variant) !important;
   font-family: var(--md-sys-typescale-font-brand);
   font-size: 0.84rem;
   font-weight: 600;
@@ -210,11 +240,11 @@ html[data-md3e-theme] #site-main .md3e-seg-btn:last-child {
 }
 html[data-md3e-theme] #site-main .md3e-seg-btn:hover {
   background: var(--md-sys-color-surface-container-highest);
-  color: var(--md-sys-color-on-surface);
+  color: var(--md-sys-color-on-surface) !important;
 }
 html[data-md3e-theme] #site-main .md3e-seg-btn:is(.active, .is-active) {
   background: var(--md-sys-color-primary);
-  color: var(--md-sys-color-on-primary);
+  color: var(--md-sys-color-on-primary) !important;
   border-radius: var(--md-sys-shape-corner-full);
 }
 html[data-md3e-theme] #site-main .md3e-seg-btn svg {
@@ -232,7 +262,7 @@ html[data-md3e-theme] #site-main .md3e-action-chip {
   border-radius: var(--md-sys-shape-corner-full);
   border: 1px solid var(--md-sys-color-outline-variant);
   background: var(--md-sys-color-surface-container);
-  color: var(--md-sys-color-on-surface);
+  color: var(--md-sys-color-on-surface) !important;
   font-family: var(--md-sys-typescale-font-brand);
   font-size: 0.84rem;
   font-weight: 600;
@@ -241,7 +271,7 @@ html[data-md3e-theme] #site-main .md3e-action-chip {
 }
 html[data-md3e-theme] #site-main .md3e-action-chip:hover {
   background: var(--md-sys-color-primary-container);
-  color: var(--md-sys-color-on-primary-container);
+  color: var(--md-sys-color-on-primary-container) !important;
   border-color: transparent;
 }
 html[data-md3e-theme] #site-main .md3e-action-chip:active {
@@ -257,6 +287,7 @@ html[data-md3e-theme] #site-main .md3e-action-chip svg {
 /* Pagination */
 html[data-md3e-theme] #site-main nav.navigation.pagination {
   margin: 32px 0 12px;
+  padding: 0;
   text-align: center;
 }
 html[data-md3e-theme] #site-main nav.navigation.pagination .nav-links {
@@ -282,26 +313,26 @@ html[data-md3e-theme] #site-main nav.navigation.pagination .page-numbers {
   font-variant-numeric: tabular-nums;
   font-size: 0.88rem;
   font-weight: 700;
-  color: var(--md-sys-color-on-surface-variant);
+  color: var(--md-sys-color-on-surface-variant) !important;
   background: transparent;
   border: none;
   margin: 0;
   transition: background-color var(--md-sys-motion-effects-fast), color var(--md-sys-motion-effects-fast), transform var(--md-sys-motion-spring-fast-spatial);
 }
+html[data-md3e-theme] #site-main nav.navigation.pagination .page-numbers:is(.next, .prev) {
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface) !important;
+  padding: 0 16px;
+}
 html[data-md3e-theme] #site-main nav.navigation.pagination a.page-numbers:hover {
   background: var(--md-sys-color-secondary-container);
-  color: var(--md-sys-color-on-secondary-container);
+  color: var(--md-sys-color-on-secondary-container) !important;
   transform: scale(1.06);
 }
 html[data-md3e-theme] #site-main nav.navigation.pagination .page-numbers.current {
   background: var(--md-sys-color-primary);
-  color: var(--md-sys-color-on-primary);
+  color: var(--md-sys-color-on-primary) !important;
   box-shadow: var(--md-sys-elevation-1);
-}
-html[data-md3e-theme] #site-main nav.navigation.pagination .page-numbers:is(.next, .prev) {
-  background: var(--md-sys-color-surface-container-high);
-  color: var(--md-sys-color-on-surface);
-  padding: 0 16px;
 }
 
 /* Sidebar Widgets */

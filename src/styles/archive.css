@@ -53,7 +53,7 @@ html[data-md3e-theme] #site-main .md3e-dir-jump-chip {
   border-radius: 12px;
   border: 1px solid var(--md-sys-color-outline-variant);
   background: var(--md-sys-color-surface-container-high);
-  color: var(--md-sys-color-on-surface-variant);
+  color: var(--md-sys-color-on-surface-variant) !important;
   font-size: 0.82rem;
   font-weight: 600;
   white-space: nowrap;
@@ -63,7 +63,7 @@ html[data-md3e-theme] #site-main .md3e-dir-jump-chip {
 }
 html[data-md3e-theme] #site-main .md3e-dir-jump-chip:hover {
   background: var(--md-sys-color-tertiary-container);
-  color: var(--md-sys-color-on-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container) !important;
   border-color: transparent;
 }
 .md3e-dir-jump-chip svg {
@@ -189,14 +189,14 @@ html[data-md3e-theme] #site-main .md3e-empty-btn {
 }
 html[data-md3e-theme] #site-main .md3e-empty-btn-primary {
   background: var(--md-sys-color-primary);
-  color: var(--md-sys-color-on-primary);
+  color: var(--md-sys-color-on-primary) !important;
 }
 html[data-md3e-theme] #site-main .md3e-empty-btn-primary:hover {
   filter: brightness(1.06);
 }
 html[data-md3e-theme] #site-main .md3e-empty-btn-tonal {
   background: var(--md-sys-color-secondary-container);
-  color: var(--md-sys-color-on-secondary-container);
+  color: var(--md-sys-color-on-secondary-container) !important;
 }
 html[data-md3e-theme] #site-main .md3e-empty-btn-tonal:hover {
   filter: brightness(0.96);
@@ -361,10 +361,10 @@ html[data-md3e-theme] #site-main .md3e-card-title {
   text-align: left;
 }
 html[data-md3e-theme] #site-main .md3e-card-title a {
-  color: var(--md-sys-color-on-surface);
+  color: var(--md-sys-color-on-surface) !important;
 }
 html[data-md3e-theme] #site-main li.site-archive-post:hover .md3e-card-title a {
-  color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-primary) !important;
 }
 .md3e-card-meta-chips {
   display: flex;
@@ -378,7 +378,7 @@ html[data-md3e-theme] #site-main .md3e-tonal-pill {
   padding: 3px 10px;
   border-radius: 10px;
   background: var(--md-sys-color-surface-container-high);
-  color: var(--md-sys-color-on-surface-variant);
+  color: var(--md-sys-color-on-surface-variant) !important;
   font-size: 0.76rem;
   font-weight: 600;
   max-width: 100%;
@@ -389,7 +389,7 @@ html[data-md3e-theme] #site-main .md3e-tonal-pill {
 }
 html[data-md3e-theme] #site-main a.md3e-tonal-pill:hover {
   background: var(--md-sys-color-secondary-container);
-  color: var(--md-sys-color-on-secondary-container);
+  color: var(--md-sys-color-on-secondary-container) !important;
 }
 .md3e-tonal-pill svg {
   width: 13px;

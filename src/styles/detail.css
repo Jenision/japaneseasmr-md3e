@@ -47,7 +47,7 @@ html[data-md3e-theme] #site-main p.entry-tagline .post-meta-span-category a {
   padding: 3px 11px;
   border-radius: var(--md-sys-shape-corner-full);
   background: var(--md-sys-color-secondary-container);
-  color: var(--md-sys-color-on-secondary-container);
+  color: var(--md-sys-color-on-secondary-container) !important;
   font-weight: 700;
   font-size: 0.76rem;
 }
@@ -163,7 +163,7 @@ html[data-md3e-theme] #site-main #select-id a.select-a {
   height: 40px;
   padding: 0 20px;
   background: var(--md-sys-color-surface-container-high);
-  color: var(--md-sys-color-on-surface-variant);
+  color: var(--md-sys-color-on-surface-variant) !important;
   border: none;
   border-radius: var(--md-sys-shape-corner-sm);
   font-family: var(--md-sys-typescale-font-brand);
@@ -183,11 +183,11 @@ html[data-md3e-theme] #site-main #select-id a.select-a:last-child {
 }
 html[data-md3e-theme] #site-main #select-id a.select-a:hover {
   background: var(--md-sys-color-surface-container-highest);
-  color: var(--md-sys-color-on-surface);
+  color: var(--md-sys-color-on-surface) !important;
 }
 html[data-md3e-theme] #site-main #select-id a.select-a.active {
   background: var(--md-sys-color-primary);
-  color: var(--md-sys-color-on-primary);
+  color: var(--md-sys-color-on-primary) !important;
   border-radius: var(--md-sys-shape-corner-full);
 }
 
@@ -201,8 +201,20 @@ html[data-md3e-theme] #site-main #cleanp_audio .plyr {
   max-width: 100%;
   width: 100%;
 }
+/* Functional player rules preserved after disabling legacy custom.css */
+html[data-md3e-theme] #site-main .plyr__video-wrapper.plyr__video-wrapper--fixed-ratio {
+  padding-bottom: 75% !important;
+}
+html[data-md3e-theme] #site-main [data-plyr="pip"] {
+  display: none !important;
+}
+html[data-md3e-theme] #site-main .plyr__poster {
+  opacity: unset !important;
+}
 html[data-md3e-theme] #site-main #audioplayer audio {
+  position: relative;
   width: 100%;
+  height: revert !important;
   border-radius: 9999px;
 }
 
@@ -368,7 +380,7 @@ html[data-md3e-theme] #site-main :is(#plyr-chapter-playlist, #basic-chapter-play
   padding: 3px 9px;
   border-radius: 8px;
   background: var(--md-sys-color-surface-container-highest);
-  color: var(--md-sys-color-on-surface-variant);
+  color: var(--md-sys-color-on-surface-variant) !important;
   font-family: var(--md-sys-typescale-font-brand);
   font-variant-numeric: tabular-nums;
   font-size: 0.78rem;
@@ -378,7 +390,7 @@ html[data-md3e-theme] #site-main :is(#plyr-chapter-playlist, #basic-chapter-play
 }
 html[data-md3e-theme] #site-main :is(#plyr-chapter-playlist, #basic-chapter-playlist) tr.md3e-chapter-active td.start_time a {
   background: var(--md-sys-color-primary);
-  color: var(--md-sys-color-on-primary);
+  color: var(--md-sys-color-on-primary) !important;
 }
 html[data-md3e-theme] #site-main :is(#plyr-chapter-playlist, #basic-chapter-playlist) td.chapter_title {
   font-weight: 600;
@@ -386,14 +398,14 @@ html[data-md3e-theme] #site-main :is(#plyr-chapter-playlist, #basic-chapter-play
   text-align: left;
 }
 html[data-md3e-theme] #site-main :is(#plyr-chapter-playlist, #basic-chapter-playlist) td.chapter_title a {
-  color: var(--md-sys-color-on-surface);
+  color: var(--md-sys-color-on-surface) !important;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
 html[data-md3e-theme] #site-main :is(#plyr-chapter-playlist, #basic-chapter-playlist) tr.md3e-chapter-active td.chapter_title a {
-  color: var(--md-sys-color-on-secondary-container);
+  color: var(--md-sys-color-on-secondary-container) !important;
   font-weight: 700;
 }
 
@@ -484,7 +496,7 @@ html[data-md3e-theme] #site-main #dl_links a {
   padding: 12px 26px;
   border-radius: var(--md-sys-shape-corner-full);
   background: var(--md-sys-color-primary);
-  color: var(--md-sys-color-on-primary);
+  color: var(--md-sys-color-on-primary) !important;
   font-family: var(--md-sys-typescale-font-brand);
   font-weight: 700;
   box-shadow: var(--md-sys-elevation-1);
@@ -500,27 +512,41 @@ html[data-md3e-theme] #site-main #dl_links a:hover {
   fill: currentColor;
 }
 
-/* Descriptions (supports modern #button-desc / #pr_dsc_en and legacy duplicate [id="pr_dsc"]) */
-html[data-md3e-theme] #site-main :is(#button-desc, #pr_dsc_en, [id="pr_dsc"]) {
-  margin: 0 0 10px;
+/* Descriptions (supports modern #button-desc / #hide-desc / #pr_dsc_en and legacy duplicate [id="pr_dsc"]) */
+html[data-md3e-theme] #site-main :is(#button-desc, #hide-desc, #pr_dsc_en, [id="pr_dsc"]) {
+  margin: 0 0 10px !important;
 }
-html[data-md3e-theme] #site-main :is(#button-desc, #pr_dsc_en, [id="pr_dsc"]) a {
+html[data-md3e-theme] #site-main :is(#button-desc, #hide-desc, #pr_dsc_en, [id="pr_dsc"]):hover {
+  transform: none;
+}
+html[data-md3e-theme] #site-main :is(#button-desc, #hide-desc, #pr_dsc_en, [id="pr_dsc"]) :is(a, button),
+html[data-md3e-theme] #site-main #hide-desc-button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 8px 18px;
+  border: none;
   border-radius: var(--md-sys-shape-corner-full);
   background: var(--md-sys-color-secondary-container);
-  color: var(--md-sys-color-on-secondary-container);
+  color: var(--md-sys-color-on-secondary-container) !important;
   font-family: var(--md-sys-typescale-font-brand);
   font-weight: 700;
   font-size: 0.92rem;
+  line-height: 1.25;
+  opacity: 1;
   cursor: pointer;
+  transition: background-color var(--md-sys-motion-effects-fast), color var(--md-sys-motion-effects-fast);
+}
+html[data-md3e-theme] #site-main :is(#button-desc, #hide-desc, #pr_dsc_en, [id="pr_dsc"]) :is(a, button):hover,
+html[data-md3e-theme] #site-main #hide-desc-button:hover {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container) !important;
+  transform: none;
 }
 #hr-desc {
   display: none !important;
 }
-html[data-md3e-theme] #site-main :is(#jp-desc, #englishDesc) {
+html[data-md3e-theme] #site-main :is(#jp-desc, #jp-desc-active, #englishDesc) {
   background: var(--md-sys-color-surface-container-low);
   border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: var(--md-sys-shape-corner-xl);
@@ -529,7 +555,25 @@ html[data-md3e-theme] #site-main :is(#jp-desc, #englishDesc) {
   color: var(--md-sys-color-on-surface);
   line-height: 1.7;
 }
-html[data-md3e-theme] #site-main :is(#jp-desc, #englishDesc) img {
+/* Collapsed preview mask preserved after disabling legacy custom.css; cleared once toggled to #jp-desc-active */
+html[data-md3e-theme] #site-main #jp-desc {
+  max-height: 300px;
+  overflow: clip;
+  -webkit-mask-image: linear-gradient(180deg, #fff 20%, transparent);
+  mask-image: linear-gradient(180deg, #fff 20%, transparent);
+}
+html[data-md3e-theme] #site-main #jp-desc-active {
+  max-height: none;
+  overflow: visible;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+html[data-md3e-theme] #site-main :is(#jp-desc, #jp-desc-active, #englishDesc) a {
+  color: var(--md-sys-color-primary) !important;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+html[data-md3e-theme] #site-main :is(#jp-desc, #jp-desc-active, #englishDesc) img {
   max-width: 100%;
   height: auto;
   border-radius: var(--md-sys-shape-corner-md);
@@ -538,7 +582,7 @@ html[data-md3e-theme] #site-main :is(#jp-desc, #englishDesc) img {
   cursor: zoom-in;
   transition: transform var(--md-sys-motion-spring-fast-spatial);
 }
-html[data-md3e-theme] #site-main :is(#jp-desc, #englishDesc) img:hover {
+html[data-md3e-theme] #site-main :is(#jp-desc, #jp-desc-active, #englishDesc) img:hover {
   transform: scale(1.01);
 }
 
@@ -547,12 +591,13 @@ html[data-md3e-theme] #site-main p.post-meta.post-tags {
   background: var(--md-sys-color-surface-container-low);
   border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: var(--md-sys-shape-corner-xl);
-  padding: 16px 20px;
+  padding: 16px 20px !important;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin: 20px 0;
+  line-height: 1.5;
+  margin: 20px 0 !important;
 }
 p.post-meta.post-tags strong {
   font-family: var(--md-sys-typescale-font-brand);
@@ -566,7 +611,7 @@ html[data-md3e-theme] #site-main :is(p.post-meta.post-tags a, button.md3e-tag-to
   padding: 5px 12px;
   border-radius: 10px;
   background: var(--md-sys-color-surface-container-high);
-  color: var(--md-sys-color-on-surface);
+  color: var(--md-sys-color-on-surface) !important;
   border: 1px solid var(--md-sys-color-outline-variant);
   font-size: 0.8rem;
   font-weight: 600;
@@ -575,7 +620,7 @@ html[data-md3e-theme] #site-main :is(p.post-meta.post-tags a, button.md3e-tag-to
 }
 html[data-md3e-theme] #site-main :is(p.post-meta.post-tags a, button.md3e-tag-toggle):hover {
   background: var(--md-sys-color-secondary-container);
-  color: var(--md-sys-color-on-secondary-container);
+  color: var(--md-sys-color-on-secondary-container) !important;
   border-color: transparent;
   border-radius: var(--md-sys-shape-corner-full);
 }
@@ -601,14 +646,14 @@ html[data-md3e-theme] #site-main .md3e-post-nav a {
   padding: 10px 18px;
   border-radius: var(--md-sys-shape-corner-full);
   background: var(--md-sys-color-surface-container-high);
-  color: var(--md-sys-color-on-surface);
+  color: var(--md-sys-color-on-surface) !important;
   font-weight: 700;
   font-size: 0.86rem;
   border: 1px solid var(--md-sys-color-outline-variant);
 }
 html[data-md3e-theme] #site-main .md3e-post-nav a:hover {
   background: var(--md-sys-color-primary-container);
-  color: var(--md-sys-color-on-primary-container);
+  color: var(--md-sys-color-on-primary-container) !important;
 }
 
 /* Random Post Card */
@@ -733,17 +778,17 @@ html[data-md3e-theme] #site-main .md3e-random-card img {
     width: 100%;
     justify-content: center;
   }
-  html[data-md3e-theme] #site-main :is(#jp-desc, #englishDesc) {
+  html[data-md3e-theme] #site-main :is(#jp-desc, #jp-desc-active, #englishDesc) {
     padding: 14px 16px;
     border-radius: 18px;
     margin-bottom: 16px;
     font-size: 0.92rem;
   }
   html[data-md3e-theme] #site-main p.post-meta.post-tags {
-    padding: 12px 14px;
+    padding: 12px 14px !important;
     border-radius: 18px;
     gap: 6px;
-    margin: 14px 0;
+    margin: 14px 0 !important;
   }
   .md3e-post-nav {
     gap: 8px;

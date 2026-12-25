@@ -27,7 +27,7 @@ function findLegacyMetadataParagraphs(entryContent) {
 }
 
 function enhanceDescriptions() {
-    ['#jp-desc', '#englishDesc'].forEach((sel) => {
+    ['#jp-desc', '#jp-desc-active', '#englishDesc'].forEach((sel) => {
         const box = document.querySelector(sel);
         if (!box) return;
         promoteLazyImages(box);

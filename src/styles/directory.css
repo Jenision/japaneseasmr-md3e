@@ -90,6 +90,12 @@ html[data-md3e-theme] #site-main input.md3e-dir-input {
   margin: 0;
   box-shadow: none;
 }
+html[data-md3e-theme] #site-main input.md3e-dir-input:focus {
+  border: none;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+}
 html[data-md3e-theme] #site-main input.md3e-dir-input::placeholder {
   color: var(--md-sys-color-on-surface-variant);
   opacity: 0.8;
@@ -215,7 +221,7 @@ html[data-md3e-theme] #site-main .md3e-dir-stage a.md3e-dir-chip {
   border-radius: 14px;
   background: var(--md-sys-color-surface-container);
   border: 1px solid var(--md-sys-color-outline-variant);
-  color: var(--md-sys-color-on-surface);
+  color: var(--md-sys-color-on-surface) !important;
   font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;
@@ -223,14 +229,14 @@ html[data-md3e-theme] #site-main .md3e-dir-stage a.md3e-dir-chip {
 }
 html[data-md3e-theme] #site-main .md3e-dir-stage a.md3e-dir-chip:hover {
   background: var(--md-sys-color-secondary-container);
-  color: var(--md-sys-color-on-secondary-container);
+  color: var(--md-sys-color-on-secondary-container) !important;
   border-color: transparent;
   border-radius: var(--md-sys-shape-corner-full);
   transform: translateY(-1px);
 }
 html[data-md3e-theme] #site-main .md3e-dir-stage a.md3e-dir-chip.is-hot {
   background: var(--md-sys-color-primary-container);
-  color: var(--md-sys-color-on-primary-container);
+  color: var(--md-sys-color-on-primary-container) !important;
   border-color: transparent;
 }
 .md3e-dir-count {
@@ -396,13 +402,13 @@ html[data-md3e-theme] #site-main a.md3e-monthly-chip {
   border-radius: 16px;
   background: var(--md-sys-color-surface-container);
   border: 1px solid var(--md-sys-color-outline-variant);
-  color: var(--md-sys-color-on-surface);
+  color: var(--md-sys-color-on-surface) !important;
   text-decoration: none;
   transition: background-color var(--md-sys-motion-effects-fast), border-color var(--md-sys-motion-effects-fast), transform var(--md-sys-motion-spring-fast-spatial), border-radius var(--md-sys-motion-spring-fast-spatial);
 }
 html[data-md3e-theme] #site-main a.md3e-monthly-chip:hover {
   background: var(--md-sys-color-secondary-container);
-  color: var(--md-sys-color-on-secondary-container);
+  color: var(--md-sys-color-on-secondary-container) !important;
   border-color: transparent;
   border-radius: var(--md-sys-shape-corner-full);
   transform: translateY(-1px);

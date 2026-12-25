@@ -319,9 +319,11 @@ function enhanceArchiveCard(card) {
         imgNode.loading = 'lazy';
         if (alreadyLoaded) {
             imgNode.className = '';
+            if ((imgNode.getAttribute('srcset') || '').startsWith('data:')) imgNode.removeAttribute('srcset');
         } else {
             imgNode.className = 'lazy';
             imgNode.setAttribute('data-src', imgSrc);
+            imgNode.removeAttribute('srcset');
             imgNode.src = 'data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%204%203%27%3E%3C/svg%3E';
         }
         media.appendChild(imgNode);
