@@ -2,6 +2,7 @@
   "name": "japaneseasmr-md3e",
   "version": "1.0.0-dev",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Material 3 Expressive (MD3E) theme & interaction userscript for Japanese ASMR",
   "scripts": {

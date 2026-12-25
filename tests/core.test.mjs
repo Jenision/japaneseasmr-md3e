@@ -11,6 +11,8 @@ import { parseChapterTime, findActiveChapterIdx } from '../src/features/detail/c
 import { filterSourceOptions } from '../src/features/detail/index.js';
 
 test('migrateSettings preserves v1.0.0 single-scope preferences safely', () => {
+    assert.equal(DEFAULT_SETTINGS.globalColorMode, 'auto');
+    assert.equal(DEFAULT_SETTINGS.detailColorMode, 'auto');
     const res = migrateSettings({ colorMode: 'light', palette: 'dynamic', density: 'compact' });
     assert.equal(res.globalColorMode, 'light');
     assert.equal(res.globalPalette, 'sakura');

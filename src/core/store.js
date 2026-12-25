@@ -4,7 +4,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
     globalColorMode: 'auto',   // 'auto' | 'light' | 'dark'
     globalPalette: 'sakura',   // 'sakura' | 'lavender' | 'matcha' | 'cobalt'
     detailUseSeparate: true,   // true = independent detail page scheme; false = follow global
-    detailColorMode: 'dark',   // 'auto' | 'light' | 'dark'
+    detailColorMode: 'auto',   // 'auto' | 'light' | 'dark'
     detailPalette: 'dynamic',  // 'dynamic' | 'sakura' | 'lavender' | 'matcha' | 'cobalt'
     density: 'comfortable',    // 'comfortable' | 'compact' | 'list'
     hideAds: true,

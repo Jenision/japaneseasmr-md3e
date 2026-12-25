@@ -13,6 +13,7 @@ const USER_SCRIPT_BANNER = `// ==UserScript==
 // @version      ${pkg.version}
 // @description  为 Japanese ASMR 提供符合 Google Material 3 Expressive (MD3E) 规范的桌面端与移动端自适应界面风格与交互体验，支持全局与详情页独立配色、社团/CV/标签索引增强、增强音声播放器与全站页面适配。
 // @author       Antigravity
+// @license      MIT
 // @match        https://japaneseasmr.com/*
 // @match        http://japaneseasmr.com/*
 // @run-at       document-start
