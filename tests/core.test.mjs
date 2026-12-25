@@ -44,6 +44,8 @@ test('route detection handles homepage, date archives, directories, extended-sea
 
     assert.equal(detectRoute(null, { pathname: '/', search: '' }).type, 'archive');
     assert.equal(detectRoute(null, { pathname: '/date/2018/11/', search: '' }).type, 'archive');
+    assert.equal(detectRoute(null, { pathname: '/tag/binaural/', search: '' }).type, 'archive');
+    assert.equal(detectRoute(null, { pathname: '/category/rating/sfw/', search: '' }).type, 'archive');
     assert.equal(detectRoute(null, { pathname: '/', search: '?s=whisper' }).type, 'archive');
     assert.equal(detectRoute(null, { pathname: '/tags/', search: '' }).type, 'directory');
     assert.equal(detectRoute(null, { pathname: '/cv/', search: '' }).type, 'directory');

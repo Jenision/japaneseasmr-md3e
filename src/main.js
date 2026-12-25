@@ -40,9 +40,25 @@ import { enhanceStaticPage } from './features/page.js';
 // 1. Immediate document-start anti-FOUC bootstrap + suppress legacy custom.css dark-theme hacks
 watchSystemColorScheme();
 const stopCustomCssBlocker = installCustomCssBlocker();
+
+let readyFallbackTimer = null;
+function markReady() {
+    if (readyFallbackTimer) {
+        clearTimeout(readyFallbackTimer);
+        readyFallbackTimer = null;
+    }
+    if (document.documentElement) {
+        document.documentElement.setAttribute('data-md3e-ready', '1');
+    }
+}
+
 onDocumentElementReady(() => {
     applyThemeAttributes();
     injectStyle('md3e-tokens-css', tokensCss);
+    injectRouteStyles(detectRoute(null, window.location));
+    if (document.readyState === 'loading') {
+        readyFallbackTimer = setTimeout(markReady, 4000);
+    }
 });
 
 onSettingsChange(() => {
@@ -75,54 +91,59 @@ function injectRouteStyles(route) {
 }
 
 function init() {
-    disableLegacyCustomStylesheet();
-    ensureMobileViewportMeta();
-    injectFonts();
-    installRippleDelegation(document);
-
-    const route = detectRoute();
-    injectRouteStyles(route);
-    applyThemeAttributes();
-
-    localizeSidebarWidgets();
-    buildAppBarAndDrawer({ onOpenSettings: openSettingsSheet });
-    buildFabAndSettings();
-
-    if (route.type === 'detail') {
-        activePlayerCtrl = enhanceSinglePostPage();
-        applyThemeAttributes();
-    } else if (route.type === 'directory') {
-        enhanceDirectoryPage();
-    } else if (route.type === 'extended-search') {
-        enhanceExtendedSearchPage();
-    } else if (route.type === 'archive') {
-        enhanceArchivePage(route);
-    } else if (route.type === 'page') {
-        enhanceStaticPage();
-    }
-
-    if (route.hasComments) {
-        localizeCommentsArea();
-    }
-
-    promoteLazyImages(document);
-    setupGlobalShortcuts(() => activePlayerCtrl);
-    registerTampermonkeyMenu();
-
-    window.addEventListener('load', () => {
+    try {
         disableLegacyCustomStylesheet();
-        stopCustomCssBlocker();
-        ensureStylesLast();
+        ensureMobileViewportMeta();
+        injectFonts();
+        installRippleDelegation(document);
+
+        const route = detectRoute();
+        injectRouteStyles(route);
+        applyThemeAttributes();
+
         localizeSidebarWidgets();
-        if (route.hasComments) localizeCommentsArea();
-        if (route.type === 'detail') applyDynamicCoverTokens();
-    }, { once: true });
+        buildAppBarAndDrawer({ onOpenSettings: openSettingsSheet });
+        buildFabAndSettings();
 
-    window.addEventListener('pageshow', () => {
-        disableLegacyCustomStylesheet();
-        ensureStylesLast();
-        applyThemeAttributes();
-    });
+        if (route.type === 'detail') {
+            activePlayerCtrl = enhanceSinglePostPage();
+            applyThemeAttributes();
+        } else if (route.type === 'directory') {
+            enhanceDirectoryPage();
+        } else if (route.type === 'extended-search') {
+            enhanceExtendedSearchPage();
+        } else if (route.type === 'archive') {
+            enhanceArchivePage(route);
+        } else if (route.type === 'page') {
+            enhanceStaticPage();
+        }
+
+        if (route.hasComments) {
+            localizeCommentsArea();
+        }
+
+        promoteLazyImages(document);
+        setupGlobalShortcuts(() => activePlayerCtrl);
+        registerTampermonkeyMenu();
+
+        window.addEventListener('load', () => {
+            disableLegacyCustomStylesheet();
+            stopCustomCssBlocker();
+            ensureStylesLast();
+            localizeSidebarWidgets();
+            if (route.hasComments) localizeCommentsArea();
+            if (route.type === 'detail') applyDynamicCoverTokens();
+        }, { once: true });
+
+        window.addEventListener('pageshow', () => {
+            disableLegacyCustomStylesheet();
+            ensureStylesLast();
+            applyThemeAttributes();
+            markReady();
+        });
+    } finally {
+        markReady();
+    }
 }
 
 if (document.readyState === 'loading') {

@@ -131,7 +131,7 @@ export function mountAudioControls({ hub, postKey, workTitle, adapter, chapters 
         b.addEventListener('click', () => adapter.seekBy(Number(b.dataset.miniSeek)));
     });
     mini.querySelector('#md3e-mini-back').addEventListener('click', () => {
-        hub.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        hub.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
     speedBtn.addEventListener('click', () => {

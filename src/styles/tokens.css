@@ -192,7 +192,7 @@ html[data-md3e-theme="dark"][data-md3e-palette="cobalt"] {
   --md-sys-color-outline-variant: #44474f;
 }
 
-/* Early Anti-FOUC Surface & Legacy Chrome / Ad Suppression (no blank-screen veil) */
+/* Early Anti-FOUC Surface & Legacy Chrome / Ad Suppression */
 html[data-md3e-theme],
 html[data-md3e-theme] body {
   background-color: var(--md-sys-color-surface) !important;
@@ -206,6 +206,12 @@ html[data-md3e-theme] body {
   overflow-x: clip !important;
   -webkit-text-size-adjust: 100%;
   transition: background-color var(--md-sys-motion-effects-default), color var(--md-sys-motion-effects-default);
+}
+
+/* Keep legacy WordPress page content hidden on themed surface until DOMContentLoaded enhancement completes */
+html[data-md3e-theme]:not([data-md3e-ready="1"]) body > :not(#md3e-appbar-host):not(#md3e-overlay-host) {
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 html[data-md3e-theme] #site-masthead,
