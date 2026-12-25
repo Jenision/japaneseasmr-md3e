@@ -31,6 +31,7 @@
 
 /* Palette 1: Sakura Crimson (Default, Light & Dark) */
 html[data-md3e-theme="light"] {
+  color-scheme: light;
   --md-sys-color-primary: #b81d3b;
   --md-sys-color-on-primary: #ffffff;
   --md-sys-color-primary-container: #ffd9de;
@@ -61,6 +62,7 @@ html[data-md3e-theme="light"] {
 }
 
 html[data-md3e-theme="dark"] {
+  color-scheme: dark;
   --md-sys-color-primary: #ffb2bc;
   --md-sys-color-on-primary: #67001b;
   --md-sys-color-primary-container: #910029;
@@ -205,6 +207,9 @@ html[data-md3e-theme] body {
   border: none;
   overflow-x: clip !important;
   -webkit-text-size-adjust: 100%;
+}
+html[data-md3e-theme][data-md3e-ready="1"],
+html[data-md3e-theme][data-md3e-ready="1"] body {
   transition: background-color var(--md-sys-motion-effects-default), color var(--md-sys-motion-effects-default);
 }
 

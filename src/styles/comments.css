@@ -113,6 +113,15 @@ html[data-md3e-theme] #site-main #ilovewp-comments img.avatar {
   border-radius: 50%;
   border: 2px solid var(--md-sys-color-outline-variant);
 }
+html[data-md3e-theme] #site-main #ilovewp-comments #commentform p {
+  float: none;
+  clear: both;
+  margin: 0 0 14px !important;
+}
+html[data-md3e-theme] #site-main #ilovewp-comments #commentform p:has(+ p.form-submit),
+html[data-md3e-theme] #site-main #ilovewp-comments #commentform p.form-submit {
+  margin-bottom: 0 !important;
+}
 html[data-md3e-theme] #site-main #ilovewp-comments #commentform label {
   display: block;
   font-family: var(--md-sys-typescale-font-brand);
@@ -122,6 +131,7 @@ html[data-md3e-theme] #site-main #ilovewp-comments #commentform label {
   margin-bottom: 6px;
 }
 html[data-md3e-theme] #site-main #ilovewp-comments #commentform :is(textarea, input[type="text"]) {
+  display: block;
   width: 100%;
   background: var(--md-sys-color-surface-container-highest) !important;
   color: var(--md-sys-color-on-surface) !important;
@@ -144,7 +154,11 @@ html[data-md3e-theme] #site-main #ilovewp-comments #commentform :is(textarea, in
   box-shadow: none;
 }
 html[data-md3e-theme] #site-main #ilovewp-comments #commentform :is(input[type="submit"], #submit) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   height: 42px;
+  margin-top: 14px;
   padding: 0 24px;
   border-radius: var(--md-sys-shape-corner-full);
   background: var(--md-sys-color-primary) !important;

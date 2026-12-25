@@ -8,6 +8,7 @@ import { formatTime, extractRjCode, disableLegacyCustomStylesheet } from '../src
 import { classifyCategoryLink } from '../src/features/archive.js';
 import { getDirectoryBucket } from '../src/features/directory.js';
 import { parseChapterTime, findActiveChapterIdx } from '../src/features/detail/chapters.js';
+import { filterSourceOptions } from '../src/features/detail/index.js';
 
 test('migrateSettings preserves v1.0.0 single-scope preferences safely', () => {
     const res = migrateSettings({ colorMode: 'light', palette: 'dynamic', density: 'compact' });
@@ -128,5 +129,21 @@ test('disableLegacyCustomStylesheet disables custom.css links while preserving s
     assert.equal(customByHref.media, 'not all');
     assert.equal(baseStyle.disabled, false);
     assert.equal(baseStyle.media, 'all');
+});
+
+test('filterSourceOptions strips placeholder and divider options while preserving source indexes', () => {
+    const opts = [
+        { index: 0, textContent: 'Select', disabled: false },
+        { index: 1, textContent: 'Audio', disabled: false },
+        { index: 2, textContent: '--------------------', disabled: false },
+        { index: 3, textContent: 'Audio | Alt Player', disabled: false },
+        { index: 4, textContent: '--------------------', disabled: true },
+        { index: 5, textContent: 'Download', disabled: false }
+    ];
+    assert.deepEqual(filterSourceOptions(opts), [
+        { index: 1, label: 'Audio', disabled: false },
+        { index: 3, label: 'Audio | Alt Player', disabled: false },
+        { index: 5, label: 'Download', disabled: false }
+    ]);
 });
 

@@ -125,24 +125,9 @@ html[data-md3e-theme] #site-main .md3e-select-source-label {
   color: var(--md-sys-color-on-surface-variant);
   text-align: center;
 }
-html[data-md3e-theme] #site-main #selectSource {
-  display: block;
-  width: min(320px, 100%);
-  height: 42px;
-  margin: 0 auto 14px;
-  padding: 0 16px;
-  border-radius: var(--md-sys-shape-corner-full);
-  border: 1px solid var(--md-sys-color-outline-variant);
-  background: var(--md-sys-color-surface-container-high);
-  color: var(--md-sys-color-on-surface);
-  font-family: var(--md-sys-typescale-font-brand);
-  font-size: 0.9rem;
-  font-weight: 700;
-  cursor: pointer;
-  outline: none;
-}
-html[data-md3e-theme] #site-main #selectSource:focus {
-  border-color: var(--md-sys-color-primary);
+.md3e-source-switcher {
+  margin: 0 0 16px;
+  text-align: center;
 }
 
 html[data-md3e-theme] #site-main #select-id {
@@ -715,11 +700,13 @@ html[data-md3e-theme] #site-main .md3e-random-card img {
     margin-bottom: 16px;
     scroll-margin-top: calc(58px + env(safe-area-inset-top, 0px) + 12px);
   }
-  html[data-md3e-theme] #site-main #select-id p.select-p {
+  html[data-md3e-theme] #site-main #select-id p.select-p,
+  .md3e-source-switcher .md3e-connected-group {
     display: flex;
     width: 100%;
   }
-  html[data-md3e-theme] #site-main #select-id a.select-a {
+  html[data-md3e-theme] #site-main #select-id a.select-a,
+  html[data-md3e-theme] #site-main .md3e-source-switcher .md3e-seg-btn {
     flex: 1 1 auto;
     height: 38px;
     padding: 0 10px;

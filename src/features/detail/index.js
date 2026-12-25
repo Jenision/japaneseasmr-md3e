@@ -5,6 +5,70 @@ import { createMediaAdapter } from './media-adapter.js';
 import { createChapterManager } from './chapters.js';
 import { mountAudioControls } from './controls.js';
 
+export function filterSourceOptions(options) {
+    return Array.from(options || [])
+        .map((opt, idx) => ({
+            index: typeof opt.index === 'number' ? opt.index : idx,
+            label: (opt.textContent || opt.label || '').trim(),
+            disabled: Boolean(opt.disabled)
+        }))
+        .filter((opt) => {
+            if (opt.disabled || !opt.label || /^[-–—_=\s]+$/.test(opt.label)) return false;
+            if (opt.index === 0 && /^select(?:\s+source)?$/i.test(opt.label)) return false;
+            return true;
+        });
+}
+
+function mountLegacySourceSwitcher(hub, selectSource, selectSourceWrap) {
+    const prevEl = hub.previousElementSibling;
+    if (prevEl && prevEl.tagName === 'P' && /select\s*source/i.test(prevEl.textContent || '')) {
+        prevEl.classList.add('md3e-select-source-label');
+        prevEl.textContent = '选择音源';
+        hub.appendChild(prevEl);
+    }
+    hub.appendChild(selectSourceWrap);
+
+    const validOptions = filterSourceOptions(selectSource.options);
+    if (!validOptions.length) return;
+
+    selectSource.classList.add('md3e-legacy-hidden');
+
+    const switcher = document.createElement('div');
+    switcher.className = 'md3e-source-switcher';
+    const group = document.createElement('div');
+    group.className = 'md3e-connected-group';
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', '选择音源');
+
+    const btns = validOptions.map((opt) => {
+        const btn = markRipple(document.createElement('button'));
+        btn.type = 'button';
+        btn.className = 'md3e-seg-btn';
+        btn.dataset.sourceIndex = String(opt.index);
+        btn.textContent = opt.label;
+        btn.addEventListener('click', () => {
+            if (selectSource.selectedIndex !== opt.index) {
+                selectSource.selectedIndex = opt.index;
+                selectSource.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+            syncActive();
+        });
+        group.appendChild(btn);
+        return btn;
+    });
+
+    const syncActive = () => {
+        btns.forEach((b) => {
+            b.classList.toggle('is-active', Number(b.dataset.sourceIndex) === selectSource.selectedIndex);
+        });
+    };
+    selectSource.addEventListener('change', syncActive);
+    syncActive();
+
+    switcher.appendChild(group);
+    hub.appendChild(switcher);
+}
+
 export function enhanceSinglePostPage() {
     const contentCol = document.querySelector('.site-column-content .site-column-wrapper');
     const entryContent = document.querySelector('.entry-content');
@@ -34,13 +98,8 @@ export function enhanceSinglePostPage() {
     if (selectId) {
         hub.appendChild(selectId);
         selectId.querySelectorAll('a.select-a').forEach(markRipple);
-    } else if (selectSourceWrap) {
-        const prevEl = hub.previousElementSibling;
-        if (prevEl && prevEl.tagName === 'P' && /select\s*source/i.test(prevEl.textContent || '')) {
-            prevEl.classList.add('md3e-select-source-label');
-            hub.appendChild(prevEl);
-        }
-        hub.appendChild(selectSourceWrap);
+    } else if (selectSource && selectSourceWrap) {
+        mountLegacySourceSwitcher(hub, selectSource, selectSourceWrap);
     }
 
     if (cleanAudio) hub.appendChild(cleanAudio);

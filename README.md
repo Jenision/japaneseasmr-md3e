@@ -102,6 +102,7 @@
 
 ### [Tampermonkey](https://tampermonkey.net/) / [Violentmonkey](https://violentmonkey.github.io/)
 兼容，推荐使用最新版 **Tampermonkey 5.0+**。
+- Chrome / Edge 使用 Tampermonkey 5.x (MV3) 时，如需彻底消除页面跳转瞬间的原站闪烁，建议在篡改猴「设置 → 高级配置 → 内容脚本 API」中切换为 **`UserScripts API 动态 (UserScripts API Dynamic)`**（Firefox 与 Violentmonkey 默认支持同步即时注入，无需额外配置）。
 
 ### [Greasemonkey](https://www.greasespot.net/) / [AdGuard](https://adguard.com/)
 未针对性测试，不保证兼容全部 `GM_*` 存储与跨域取色接口。
