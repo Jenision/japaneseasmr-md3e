@@ -236,6 +236,7 @@
   flex-direction: column;
   align-items: flex-end;
   gap: 10px;
+  pointer-events: none;
 }
 .md3e-fab-items {
   display: flex;
@@ -250,6 +251,8 @@
 #md3e-fab-group.open .md3e-fab-items {
   opacity: 1;
   transform: translateY(0) scale(1);
+}
+#md3e-fab-group.open .md3e-fab-mini {
   pointer-events: auto;
 }
 .md3e-fab-mini {
@@ -286,6 +289,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  pointer-events: auto;
   transition: border-radius var(--md-sys-motion-spring-fast-spatial), transform var(--md-sys-motion-spring-fast-spatial), background-color var(--md-sys-motion-effects-fast);
 }
 #md3e-fab-group.open .md3e-fab-main {
