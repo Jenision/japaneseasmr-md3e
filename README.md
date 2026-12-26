@@ -45,7 +45,7 @@
 
 | 正式版 (jsDelivr 源) | 正式版 (GitHub 源) |
 | --- | --- |
-| [安装](https://cdn.jsdelivr.net/gh/Jenision/japaneseasmr-md3e@main/japaneseasmr-md3e.user.js) | [安装](https://raw.githubusercontent.com/Jenision/japaneseasmr-md3e/main/japaneseasmr-md3e.user.js) |
+| [安装](https://cdn.jsdelivr.net/gh/Jenision/japaneseasmr-md3e@main/dist/japaneseasmr-md3e.user.js) | [安装](https://raw.githubusercontent.com/Jenision/japaneseasmr-md3e/main/dist/japaneseasmr-md3e.user.js) |
 
 # 设置
 脚本启用后，可以通过以下任意方式打开 **MD3E 主题设置面板**：
@@ -116,7 +116,7 @@
 当前项目处于 **`v1.0.0` 正式发布前的模块化重构与测试阶段**（当前开发版本号冻结为 `1.0.0-dev`），所有功能优化与问题修复在 `dev` 分支迭代，待完整验收通过后统一合并至 `main` 并发布首个正式版 `v1.0.0`。
 
 ## 开发与发版规范
-- **构建与测试**：修改 `src/` 源码后运行 `npm install && npm run build` 生成根目录 `japaneseasmr-md3e.user.js`，运行 `npm test` 执行单元测试。
+- **构建与测试**：修改 `src/` 源码后运行 `npm install && npm run build` 生成 `dist/japaneseasmr-md3e.user.js`，运行 `npm test` 执行单元测试。
 - **分支策略**：日常开发与 Bug 修复均在 `dev` 分支进行；`main` 仅在确认稳定发版时合并更新。
 - **版本号冻结**：开发期间保持 `1.0.0-dev` 不变，不递增版本号、不写入版本历史；仅在正式发版时统一更新版本号与变更日志并打 Tag。
 

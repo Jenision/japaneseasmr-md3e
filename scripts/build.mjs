@@ -50,7 +50,7 @@ const isWatch = process.argv.includes('--watch');
 
 const buildOptions = {
     entryPoints: [path.join(rootDir, 'src/main.js')],
-    outfile: path.join(rootDir, 'japaneseasmr-md3e.user.js'),
+    outfile: path.join(rootDir, 'dist/japaneseasmr-md3e.user.js'),
     bundle: true,
     format: 'iife',
     target: ['es2020'],
@@ -70,5 +70,5 @@ if (isWatch) {
     const stat = await fs.stat(buildOptions.outfile);
     const content = await fs.readFile(buildOptions.outfile, 'utf8');
     const lines = content.split('\n').length;
-    console.log(`[md3e] Built japaneseasmr-md3e.user.js (${lines} lines, ${(stat.size / 1024).toFixed(1)} KB)`);
+    console.log(`[md3e] Built dist/japaneseasmr-md3e.user.js (${lines} lines, ${(stat.size / 1024).toFixed(1)} KB)`);
 }
