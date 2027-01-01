@@ -6,6 +6,7 @@ import esbuild from 'esbuild';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const pkg = JSON.parse(await fs.readFile(path.join(rootDir, 'package.json'), 'utf8'));
+const targetBranch = String(pkg.version || '').includes('-dev') ? 'dev' : 'main';
 
 const USER_SCRIPT_BANNER = `// ==UserScript==
 // @name         Japanese ASMR — Material 3 Expressive Theme
@@ -26,6 +27,31 @@ const USER_SCRIPT_BANNER = `// ==UserScript==
 // @connect      dlsite.com
 // @connect      dlsite.jp
 // ==/UserScript==
+`;
+
+const CHROMEXT_LOADER_SCRIPT = `// ==UserScript==
+// @name         Japanese ASMR — Material 3 Expressive Theme (ChromeXt)
+// @namespace    https://japaneseasmr.com/
+// @version      ${pkg.version}
+// @description  为 Japanese ASMR 提供 Material 3 Expressive (MD3E) 界面风格与交互增强（Android ChromeXt 轻量加载器）。
+// @author       Antigravity
+// @license      MIT
+// @match        https://japaneseasmr.com/*
+// @match        http://japaneseasmr.com/*
+// @run-at       document-start
+// @grant        GM_getValue
+// @grant        GM_setValue
+// @grant        GM_registerMenuCommand
+// @grant        GM_xmlhttpRequest
+// @connect      weeabo0.xyz
+// @connect      japaneseasmr.com
+// @connect      dlsite.com
+// @connect      dlsite.jp
+// @require      https://cdn.jsdelivr.net/gh/Jenision/japaneseasmr-md3e@${targetBranch}/dist/japaneseasmr-md3e.user.js
+// ==/UserScript==
+
+// ChromeXt lightweight loader
+void 0;
 `;
 
 const cssTextPlugin = {
@@ -67,8 +93,10 @@ if (isWatch) {
     console.log('[md3e] Watching src/ for changes...');
 } else {
     await esbuild.build(buildOptions);
+    const chromextOutfile = path.join(rootDir, 'dist/japaneseasmr-md3e-chromext.user.js');
+    await fs.writeFile(chromextOutfile, CHROMEXT_LOADER_SCRIPT, 'utf8');
     const stat = await fs.stat(buildOptions.outfile);
     const content = await fs.readFile(buildOptions.outfile, 'utf8');
     const lines = content.split('\n').length;
-    console.log(`[md3e] Built dist/japaneseasmr-md3e.user.js (${lines} lines, ${(stat.size / 1024).toFixed(1)} KB)`);
+    console.log(`[md3e] Built dist/japaneseasmr-md3e.user.js (${lines} lines, ${(stat.size / 1024).toFixed(1)} KB) + dist/japaneseasmr-md3e-chromext.user.js`);
 }

@@ -61,6 +61,7 @@
 Chrome / Edge（Chromium 内核） | [Tampermonkey][Tampermonkey]（推荐 5.0+）, [Violentmonkey][Violentmonkey]
 Firefox（Gecko 内核） | [Tampermonkey][Tampermonkey], [Violentmonkey][Violentmonkey]
 移动端（Android Firefox / Edge / Kiwi / Lemur） | [Tampermonkey][Tampermonkey], [Violentmonkey][Violentmonkey]
+移动端（Android Chrome · Root / LSPatch） | [ChromeXt][ChromeXt]（请使用下方 ChromeXt 专用安装源）
 iOS Safari | [Stay][Stay], [Userscripts][Userscripts]
 
 > [!TIP]
@@ -82,6 +83,7 @@ iOS Safari | [Stay][Stay], [Userscripts][Userscripts]
    - [GitHub 源【开发版】][github-dev-js]
    - [jsDelivr 源【正式版】][jsdelivr-main-js]
    - [GitHub 源【正式版】][github-main-js]
+   - [ChromeXt 专用源【Android Chrome · 开发版】][jsdelivr-dev-chromext-js]（[GitHub 源][github-dev-chromext-js]）
 4. 刷新页面后，脚本即可生效。
 
 > [!NOTE]
@@ -232,9 +234,12 @@ iOS Safari | [Stay][Stay], [Userscripts][Userscripts]
 [pr-welcome-shield]: https://img.shields.io/badge/🤯_pr_welcome-%E2%86%92-ffcb47?labelColor=black&style=for-the-badge "欢迎提交 PR"
 [Tampermonkey]: https://www.tampermonkey.net/ "篡改猴"
 [Violentmonkey]: https://violentmonkey.github.io/ "暴力猴"
+[ChromeXt]: https://github.com/JingMatrix/ChromeXt "ChromeXt"
 [Stay]: https://apps.apple.com/cn/app/stay-for-safari-%E6%B5%8F%E8%A7%88%E5%99%A8%E4%BC%B4%E4%BE%A3/id1591620171 "Stay"
 [Userscripts]: https://github.com/quoid/userscripts "Userscripts"
 [jsdelivr-dev-js]: https://cdn.jsdelivr.net/gh/Jenision/japaneseasmr-md3e@dev/dist/japaneseasmr-md3e.user.js "jsDelivr 源（开发版）"
 [github-dev-js]: https://raw.githubusercontent.com/Jenision/japaneseasmr-md3e/dev/dist/japaneseasmr-md3e.user.js "GitHub 源（开发版）"
+[jsdelivr-dev-chromext-js]: https://cdn.jsdelivr.net/gh/Jenision/japaneseasmr-md3e@dev/dist/japaneseasmr-md3e-chromext.user.js "jsDelivr 源（ChromeXt 专用 · 开发版）"
+[github-dev-chromext-js]: https://raw.githubusercontent.com/Jenision/japaneseasmr-md3e/dev/dist/japaneseasmr-md3e-chromext.user.js "GitHub 源（ChromeXt 专用 · 开发版）"
 [jsdelivr-main-js]: https://cdn.jsdelivr.net/gh/Jenision/japaneseasmr-md3e@main/dist/japaneseasmr-md3e.user.js "jsDelivr 源（正式版）"
 [github-main-js]: https://raw.githubusercontent.com/Jenision/japaneseasmr-md3e/main/dist/japaneseasmr-md3e.user.js "GitHub 源（正式版）"
