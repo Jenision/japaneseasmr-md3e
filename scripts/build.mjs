@@ -7,15 +7,30 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const pkg = JSON.parse(await fs.readFile(path.join(rootDir, 'package.json'), 'utf8'));
 
-const USER_SCRIPT_BANNER = `// ==UserScript==
+const svgDataIcon = (svg) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg.replace(/\s+/g, ' ').trim())}`;
+
+const SCRIPT_ICON = svgDataIcon('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="2" y="2" width="28" height="28" rx="10" fill="#B81D3B"/><path d="M10.5 23H8.5C7.67 23 7 22.33 7 21.5V16C7 11.03 11.03 7 16 7C20.97 7 25 11.03 25 16V21.5C25 22.33 24.33 23 23.5 23H21.5C20.67 23 20 22.33 20 21.5V17.5C20 16.67 20.67 16 21.5 16H23C23 12.13 19.87 9 16 9C12.13 9 9 12.13 9 16H10.5C11.33 16 12 16.67 12 17.5V21.5C12 22.33 11.33 23 10.5 23Z" fill="#FFF"/></svg>');
+
+function buildBanner() {
+    const isDev = pkg.version.includes('dev');
+    const branch = isDev ? 'dev' : 'main';
+    const rawUrl = `https://raw.githubusercontent.com/Jenision/japaneseasmr-md3e/${branch}/dist/japaneseasmr-md3e.user.js`;
+    return `// ==UserScript==
 // @name         Japanese ASMR — Material 3 Expressive Theme
 // @namespace    https://japaneseasmr.com/
 // @version      ${pkg.version}
 // @description  为 Japanese ASMR 提供符合 Google Material 3 Expressive (MD3E) 规范的桌面端与移动端自适应界面风格与交互体验，支持全局与详情页独立配色、社团/CV/标签索引增强、增强音声播放器与全站页面适配。
-// @author       Antigravity
+// @author       Jenision
+// @icon         ${SCRIPT_ICON}
+// @homepageURL  https://github.com/Jenision/japaneseasmr-md3e
+// @supportURL   https://github.com/Jenision/japaneseasmr-md3e/issues
+// @updateURL    ${rawUrl}
+// @downloadURL  ${rawUrl}
 // @license      MIT
 // @match        https://japaneseasmr.com/*
 // @match        http://japaneseasmr.com/*
+// @match        https://www.japaneseasmr.com/*
+// @match        http://www.japaneseasmr.com/*
 // @run-at       document-start
 // @grant        GM_getValue
 // @grant        GM_setValue
@@ -27,6 +42,9 @@ const USER_SCRIPT_BANNER = `// ==UserScript==
 // @connect      dlsite.jp
 // ==/UserScript==
 `;
+}
+
+const USER_SCRIPT_BANNER = buildBanner();
 
 const cssTextPlugin = {
     name: 'css-text-inline',
