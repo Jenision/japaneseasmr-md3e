@@ -61,7 +61,7 @@
 Chrome / Edge（Chromium 内核） | [Tampermonkey][Tampermonkey]（推荐 5.0+）, [Violentmonkey][Violentmonkey]
 Firefox（Gecko 内核） | [Tampermonkey][Tampermonkey], [Violentmonkey][Violentmonkey]
 移动端（Android Firefox / Edge / Kiwi / Lemur） | [Tampermonkey][Tampermonkey], [Violentmonkey][Violentmonkey]
-移动端（Android Chrome · Root / LSPatch） | [ChromeXt][ChromeXt]（请使用下方 ChromeXt 专用安装源）
+移动端（Android Chrome · Root / LSPatch） | [ChromeXt][ChromeXt]
 iOS Safari | [Stay][Stay], [Userscripts][Userscripts]
 
 > [!TIP]
@@ -78,12 +78,9 @@ iOS Safari | [Stay][Stay], [Userscripts][Userscripts]
    1. 务必开启“扩展程序”管理中的 **“开发者模式”**
    2. 务必开启“扩展程序”管理中脚本管理器扩展的 **“允许运行用户脚本”**
    3. 具体可参考 [Tampermonkey 官方指引](https://www.tampermonkey.net/faq.php#Q209)
-3. 选择安装源：
-   - [jsDelivr 源【开发版】][jsdelivr-dev-js]
-   - [GitHub 源【开发版】][github-dev-js]
-   - [jsDelivr 源【正式版】][jsdelivr-main-js]
-   - [GitHub 源【正式版】][github-main-js]
-   - [ChromeXt 专用源【Android Chrome · 开发版】][jsdelivr-dev-chromext-js]（[GitHub 源][github-dev-chromext-js]）
+3. 安装开发版脚本（如需稳定版请切换至 `main` 分支）：
+   - [GitHub 源（推荐，ChromeXt 等全平台通用）][github-dev-js]
+   - [jsDelivr 源（镜像）][jsdelivr-dev-js]
 4. 刷新页面后，脚本即可生效。
 
 > [!NOTE]
@@ -239,7 +236,3 @@ iOS Safari | [Stay][Stay], [Userscripts][Userscripts]
 [Userscripts]: https://github.com/quoid/userscripts "Userscripts"
 [jsdelivr-dev-js]: https://cdn.jsdelivr.net/gh/Jenision/japaneseasmr-md3e@dev/dist/japaneseasmr-md3e.user.js "jsDelivr 源（开发版）"
 [github-dev-js]: https://raw.githubusercontent.com/Jenision/japaneseasmr-md3e/dev/dist/japaneseasmr-md3e.user.js "GitHub 源（开发版）"
-[jsdelivr-dev-chromext-js]: https://cdn.jsdelivr.net/gh/Jenision/japaneseasmr-md3e@dev/dist/japaneseasmr-md3e-chromext.user.js "jsDelivr 源（ChromeXt 专用 · 开发版）"
-[github-dev-chromext-js]: https://raw.githubusercontent.com/Jenision/japaneseasmr-md3e/dev/dist/japaneseasmr-md3e-chromext.user.js "GitHub 源（ChromeXt 专用 · 开发版）"
-[jsdelivr-main-js]: https://cdn.jsdelivr.net/gh/Jenision/japaneseasmr-md3e@main/dist/japaneseasmr-md3e.user.js "jsDelivr 源（正式版）"
-[github-main-js]: https://raw.githubusercontent.com/Jenision/japaneseasmr-md3e/main/dist/japaneseasmr-md3e.user.js "GitHub 源（正式版）"

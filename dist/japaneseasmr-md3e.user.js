@@ -494,15 +494,19 @@
         GM_xmlhttpRequest({
           method: "GET",
           url: coverSrc,
+          anonymous: true,
           responseType: "blob",
           timeout: 6e3,
           onload(res) {
-            if (res && res.response) {
-              const objUrl = URL.createObjectURL(res.response);
-              sampleFromUrl(objUrl, true, finishWithFallback);
-            } else {
-              sampleFromUrl(coverSrc, false, finishWithFallback);
+            if (res && res.response instanceof Blob) {
+              try {
+                const objUrl = URL.createObjectURL(res.response);
+                sampleFromUrl(objUrl, true, finishWithFallback);
+                return;
+              } catch (_) {
+              }
             }
+            sampleFromUrl(coverSrc, false, finishWithFallback);
           },
           onerror: () => sampleFromUrl(coverSrc, false, finishWithFallback),
           ontimeout: finishWithFallback,
