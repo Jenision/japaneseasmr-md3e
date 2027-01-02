@@ -44,6 +44,11 @@ html[data-md3e-theme] #site-main a:focus {
   font-size: inherit;
 }
 
+html[data-md3e-theme] #site-main :is(a, button, [role="button"]):focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
 html[data-md3e-theme] #site-main button[class*="md3e-"] {
   opacity: 1;
   line-height: 1.2;

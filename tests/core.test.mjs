@@ -3,14 +3,16 @@ import assert from 'node:assert/strict';
 
 import { migrateSettings, createLruStore, DEFAULT_SETTINGS } from '../src/core/store.js';
 import { detectRoute, isDateArchiveUrl, isDetailUrl } from '../src/core/route.js';
+import { getEffectiveTheme, isAllowedDynamicHost, getFallbackDynamicHue } from '../src/core/theme.js';
 import { formatMonthArchiveLabel, formatCommentDateLabel, localizeSortLabel, localizeTagGroupTitle } from '../src/core/i18n.js';
 import { formatTime, extractRjCode, disableLegacyCustomStylesheet } from '../src/core/dom.js';
-import { classifyCategoryLink } from '../src/features/archive.js';
+import { classifyCategoryLink, isSortLinkActive } from '../src/features/archive.js';
 import { getDirectoryBucket } from '../src/features/directory.js';
 import { parseChapterTime, findActiveChapterIdx } from '../src/features/detail/chapters.js';
+import { getDlsiteWorkUrl } from '../src/features/detail/hero.js';
 import { filterSourceOptions } from '../src/features/detail/index.js';
 
-test('migrateSettings preserves v1.0.0 single-scope preferences safely', () => {
+test('migrateSettings preserves legacy preferences, strips old keys, and rejects invalid values', () => {
     assert.equal(DEFAULT_SETTINGS.globalColorMode, 'auto');
     assert.equal(DEFAULT_SETTINGS.detailColorMode, 'auto');
     const res = migrateSettings({ colorMode: 'light', palette: 'dynamic', density: 'compact' });
@@ -18,9 +20,20 @@ test('migrateSettings preserves v1.0.0 single-scope preferences safely', () => {
     assert.equal(res.globalPalette, 'sakura');
     assert.equal(res.density, 'compact');
     assert.equal(res.detailPalette, DEFAULT_SETTINGS.detailPalette);
+    assert.equal('colorMode' in res, false);
+    assert.equal('palette' in res, false);
+
+    const sanitized = migrateSettings({
+        globalColorMode: 'invalid',
+        globalPalette: 'dynamic',
+        detailPalette: 'unknown',
+        density: 'giant',
+        hideAds: 'yes'
+    });
+    assert.deepEqual(sanitized, DEFAULT_SETTINGS);
 });
 
-test('createLruStore enforces bounded maxEntries by most recent updated timestamp', () => {
+test('createLruStore enforces bounded maxEntries and supports remove()', () => {
     const backing = new Map();
     const fakeStore = {
         get: (k, fb) => (backing.has(k) ? backing.get(k) : fb),
@@ -35,6 +48,10 @@ test('createLruStore enforces bounded maxEntries by most recent updated timestam
     lru.set('c', { time: 30 });
     assert.equal(lru.get('a'), null);
     assert.equal(lru.get('b')?.time, 20);
+    assert.equal(lru.get('c')?.time, 30);
+
+    lru.remove('b');
+    assert.equal(lru.get('b'), null);
     assert.equal(lru.get('c')?.time, 30);
 });
 
@@ -77,6 +94,15 @@ test('classifyCategoryLink correctly identifies NSFW (R-15), SFW, NSFW, R-18G, R
     });
 });
 
+test('isSortLinkActive distinguishes ascending vs descending order parameters', () => {
+    assert.equal(isSortLinkActive('/?orderby=title&order=asc', 'Ascending order', '?orderby=title&order=asc'), true);
+    assert.equal(isSortLinkActive('/?orderby=title&order=desc', 'Descending order', '?orderby=title&order=asc'), false);
+    assert.equal(isSortLinkActive('/?orderby=post_views&order=desc&date=month', 'Month', '?orderby=post_views&order=desc&date=month'), true);
+    assert.equal(isSortLinkActive('/?orderby=post_views&order=desc&date=week', 'Week', '?orderby=post_views&order=desc&date=month'), false);
+    assert.equal(isSortLinkActive('/', 'Recent', ''), true);
+    assert.equal(isSortLinkActive('/?orderby=rand', 'Random', '?orderby=rand'), true);
+});
+
 test('i18n helpers localize months, comments, sort queries, and tag groups', () => {
     assert.deepEqual(formatMonthArchiveLabel('November 2026'), { zh: '2026年11月', raw: 'November 2026' });
     assert.equal(formatCommentDateLabel('November 29, 2026 at 01:35'), '2026年11月29日 01:35');
@@ -84,6 +110,29 @@ test('i18n helpers localize months, comments, sort queries, and tag groups', () 
     assert.equal(localizeSortLabel('Two weeks', '/?orderby=comment_count&order=desc&date=2_weeks').label, '两周热评');
     assert.equal(localizeSortLabel('Ascending order', '/?orderby=title&order=asc').label, '标题 A–Z');
     assert.equal(localizeTagGroupTitle('Focus/Appeals 【こだわり/アピール】'), 'こだわり / 特色');
+});
+
+test('theme helpers resolve scopes, validate dynamic cover hosts, and produce deterministic fallback hues', () => {
+    const custom = { ...DEFAULT_SETTINGS, globalPalette: 'cobalt', detailUseSeparate: true, detailPalette: 'dynamic' };
+    assert.deepEqual(getEffectiveTheme(custom, false), { scope: 'global', colorMode: 'auto', palette: 'cobalt' });
+    assert.deepEqual(getEffectiveTheme(custom, true), { scope: 'detail', colorMode: 'auto', palette: 'dynamic' });
+    assert.deepEqual(getEffectiveTheme({ ...custom, detailUseSeparate: false }, true), { scope: 'global', colorMode: 'auto', palette: 'cobalt' });
+
+    assert.equal(isAllowedDynamicHost('https://pic.weeabo0.xyz/RJ123456_img_main.jpg', 'https://japaneseasmr.com'), true);
+    assert.equal(isAllowedDynamicHost('https://img.dlsite.jp/modpub/cover.jpg', 'https://japaneseasmr.com'), true);
+    assert.equal(isAllowedDynamicHost('https://evil-weeabo0.xyz/cover.jpg', 'https://japaneseasmr.com'), false);
+    assert.equal(isAllowedDynamicHost('https://example.com/a.jpg', 'https://japaneseasmr.com'), false);
+
+    const h = getFallbackDynamicHue('/153431/');
+    assert.equal(h, getFallbackDynamicHue('/153431/'));
+    assert.ok(h >= 20 && h < 320);
+});
+
+test('getDlsiteWorkUrl routes RJ, BJ, and VJ product codes to the right DLsite section', () => {
+    assert.equal(getDlsiteWorkUrl('RJ01234567'), 'https://www.dlsite.com/maniax/work/=/product_id/RJ01234567.html');
+    assert.equal(getDlsiteWorkUrl('bj192156'), 'https://www.dlsite.com/books/work/=/product_id/BJ192156.html');
+    assert.equal(getDlsiteWorkUrl('VJ010001'), 'https://www.dlsite.com/pro/work/=/product_id/VJ010001.html');
+    assert.equal(getDlsiteWorkUrl(''), '');
 });
 
 test('time, RJ code, bucket, and chapter helpers handle edge cases', () => {

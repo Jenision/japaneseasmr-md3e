@@ -60,8 +60,31 @@ function buildHomepageSortItems(curQuery) {
         { label: '本月热门', href: '/?orderby=post_views&order=desc&date=month', active: curOrderby === 'post_views' && curDate === 'month' },
         { label: '半年热门', href: '/?orderby=post_views&order=desc&date=6_months', active: curOrderby === 'post_views' && curDate === '6_months' },
         { label: '年度热门', href: '/?orderby=post_views&order=desc&date=year', active: curOrderby === 'post_views' && curDate === 'year' },
-        { label: '总榜热门', href: '/?orderby=post_views&order=desc', active: curOrderby === 'post_views' && !curDate }
+        { label: '总榜热门', href: '/?orderby=post_views&order=desc', active: curOrderby === 'post_views' && !curDate },
+        { label: '随机', href: '/?orderby=rand', active: curOrderby === 'rand' }
     ];
+}
+
+export function isSortLinkActive(rawHref, rawText, curSearch, origin = 'https://japaneseasmr.com') {
+    try {
+        const curParams = new URLSearchParams(curSearch || '');
+        const curOrderby = (curParams.get('orderby') || '').toLowerCase();
+        const curDate = (curParams.get('date') || '').toLowerCase();
+        const curOrder = (curParams.get('order') || '').toLowerCase();
+
+        const u = new URL(rawHref, origin);
+        const o = (u.searchParams.get('orderby') || '').toLowerCase();
+        const d = (u.searchParams.get('date') || '').toLowerCase();
+        const ord = (u.searchParams.get('order') || '').toLowerCase();
+
+        if (o !== curOrderby || d !== curDate) return false;
+        if (!curOrderby) return (rawText || '').trim().toLowerCase() === 'recent';
+        if (ord && curOrder && ord !== curOrder) return false;
+        if ((o === 'title' || o === 'date') && ord !== curOrder) return false;
+        return true;
+    } catch (_) {
+        return false;
+    }
 }
 
 function extractArchiveContext(container) {
@@ -81,23 +104,11 @@ function extractArchiveContext(container) {
     const sortItems = [];
 
     if (sortEl) {
-        const curParams = new URLSearchParams(window.location.search);
-        const curOrderby = curParams.get('orderby') || '';
-        const curDate = curParams.get('date') || '';
-
         sortEl.querySelectorAll('a').forEach((a) => {
             const rawHref = a.getAttribute('href') || '#';
             const rawText = a.textContent.trim();
             const localized = localizeSortLabel(rawText, rawHref, window.location.origin);
-            let active = false;
-            try {
-                const u = new URL(rawHref, window.location.origin);
-                const o = u.searchParams.get('orderby') || '';
-                const d = u.searchParams.get('date') || '';
-                if (o === curOrderby && d === curDate && (curOrderby || rawText.toLowerCase() === 'recent')) {
-                    active = true;
-                }
-            } catch (_) { /* ignore */ }
+            const active = isSortLinkActive(rawHref, rawText, window.location.search, window.location.origin);
             sortItems.push({ label: localized.label, order: localized.order, href: rawHref, active });
         });
         sortItems.sort((a, b) => a.order - b.order);
@@ -308,7 +319,7 @@ function enhanceArchiveCard(card) {
 
     const media = document.createElement('div');
     media.className = 'md3e-card-media';
-    if (origImg && imgSrc) {
+    if (origImg && imgSrc && !imgSrc.startsWith('data:')) {
         // Reuse original <img> cleanly so already-loaded covers never flash back to SVG placeholder
         const alreadyLoaded = origSrc && !origSrc.startsWith('data:');
         const imgNode = origImg;
@@ -326,7 +337,17 @@ function enhanceArchiveCard(card) {
             imgNode.removeAttribute('srcset');
             imgNode.src = 'data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%204%203%27%3E%3C/svg%3E';
         }
-        media.appendChild(imgNode);
+        if (href && href !== '#') {
+            const coverLink = document.createElement('a');
+            coverLink.className = 'md3e-card-cover-link';
+            coverLink.href = href;
+            coverLink.tabIndex = -1;
+            coverLink.setAttribute('aria-hidden', 'true');
+            coverLink.appendChild(imgNode);
+            media.appendChild(coverLink);
+        } else {
+            media.appendChild(imgNode);
+        }
     }
 
     if (ratingCats.length) {
@@ -399,7 +420,14 @@ function enhanceArchiveCard(card) {
 
     card.addEventListener('click', (e) => {
         if (e.target.closest('a, button')) return;
-        if (href && href !== '#') window.location.href = href;
+        const sel = window.getSelection ? window.getSelection().toString() : '';
+        if (sel) return;
+        if (!href || href === '#') return;
+        if (e.metaKey || e.ctrlKey || e.shiftKey) {
+            window.open(href, '_blank', 'noopener');
+        } else {
+            window.location.href = href;
+        }
     });
 }
 

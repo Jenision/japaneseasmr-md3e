@@ -63,7 +63,11 @@ export function injectFonts() {
     const link = document.createElement('link');
     link.id = 'md3e-google-fonts';
     link.rel = 'stylesheet';
+    link.media = 'print';
     link.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&family=Noto+Sans+JP:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+    link.addEventListener('load', () => {
+        link.media = 'all';
+    }, { once: true });
     document.head.appendChild(link);
 }
 
@@ -183,9 +187,9 @@ export function installCustomCssBlocker() {
         for (const m of mutations) {
             for (const node of m.addedNodes) {
                 if (!node || node.nodeType !== 1) continue;
-                if (isLegacyCustomStylesheet(node)) {
-                    disableStylesheetLink(node);
-                } else if (node.querySelectorAll) {
+                if (node.tagName === 'LINK') {
+                    if (isLegacyCustomStylesheet(node)) disableStylesheetLink(node);
+                } else if (node.tagName === 'HEAD' && node.querySelectorAll) {
                     disableLegacyCustomStylesheet(node);
                 }
             }
@@ -223,11 +227,14 @@ export function promoteLazyImages(root = document) {
     };
 
     if ('IntersectionObserver' in window) {
+        let remaining = imgs.length;
         const io = new IntersectionObserver((entries, obs) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
                     reveal(entry.target);
                     obs.unobserve(entry.target);
+                    remaining -= 1;
+                    if (remaining <= 0) obs.disconnect();
                 }
             });
         }, { rootMargin: '240px 0px' });

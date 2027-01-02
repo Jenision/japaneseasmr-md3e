@@ -255,6 +255,11 @@ html[data-md3e-theme] #site-main ul.site-archive-posts > li.site-archive-post:ac
   background: var(--md-sys-color-surface-container-highest);
   overflow: hidden;
 }
+html[data-md3e-theme] #site-main .md3e-card-cover-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 html[data-md3e-theme] #site-main .md3e-card-media img {
   width: 100%;
   height: 100%;

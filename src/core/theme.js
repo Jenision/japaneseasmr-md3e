@@ -13,7 +13,10 @@ const DYNAMIC_PROP_KEYS = [
     '--md-sys-color-surface-container-low',
     '--md-sys-color-surface-container',
     '--md-sys-color-surface-container-high',
-    '--md-sys-color-surface-container-highest'
+    '--md-sys-color-surface-container-highest',
+    '--md-sys-color-inverse-surface',
+    '--md-sys-color-inverse-on-surface',
+    '--md-sys-color-inverse-primary'
 ];
 
 const ALLOWED_DYNAMIC_DOMAINS = ['weeabo0.xyz', 'japaneseasmr.com', 'dlsite.com', 'dlsite.jp'];
@@ -110,6 +113,8 @@ export function applyDynamicTokensFromHue(hue) {
     const isDark = resolveThemeMode(effective.colorMode) === 'dark';
     const h = Math.round(((hue % 360) + 360) % 360);
     const hSec = (h + 24) % 360;
+    // Perceptually bright hues (yellow / green / cyan) need lower HSL lightness in light mode to keep >= 4.5:1 contrast with white
+    const lightPrimaryL = (h >= 50 && h <= 175) ? 28 : 40;
 
     const tokens = isDark ? {
         '--md-sys-color-primary': `hsl(${h} 90% 80%)`,
@@ -123,9 +128,12 @@ export function applyDynamicTokensFromHue(hue) {
         '--md-sys-color-surface-container-low': `hsl(${h} 16% 11%)`,
         '--md-sys-color-surface-container': `hsl(${h} 16% 14%)`,
         '--md-sys-color-surface-container-high': `hsl(${h} 16% 18%)`,
-        '--md-sys-color-surface-container-highest': `hsl(${h} 16% 22%)`
+        '--md-sys-color-surface-container-highest': `hsl(${h} 16% 22%)`,
+        '--md-sys-color-inverse-surface': `hsl(${h} 20% 90%)`,
+        '--md-sys-color-inverse-on-surface': `hsl(${h} 16% 18%)`,
+        '--md-sys-color-inverse-primary': `hsl(${h} 72% ${lightPrimaryL}%)`
     } : {
-        '--md-sys-color-primary': `hsl(${h} 72% 40%)`,
+        '--md-sys-color-primary': `hsl(${h} 72% ${lightPrimaryL}%)`,
         '--md-sys-color-on-primary': '#ffffff',
         '--md-sys-color-primary-container': `hsl(${h} 92% 90%)`,
         '--md-sys-color-on-primary-container': `hsl(${h} 85% 18%)`,
@@ -136,7 +144,10 @@ export function applyDynamicTokensFromHue(hue) {
         '--md-sys-color-surface-container-low': `hsl(${h} 38% 96%)`,
         '--md-sys-color-surface-container': `hsl(${h} 32% 93%)`,
         '--md-sys-color-surface-container-high': `hsl(${h} 28% 90%)`,
-        '--md-sys-color-surface-container-highest': `hsl(${h} 24% 86%)`
+        '--md-sys-color-surface-container-highest': `hsl(${h} 24% 86%)`,
+        '--md-sys-color-inverse-surface': `hsl(${h} 16% 20%)`,
+        '--md-sys-color-inverse-on-surface': `hsl(${h} 35% 95%)`,
+        '--md-sys-color-inverse-primary': `hsl(${h} 90% 80%)`
     };
 
     Object.entries(tokens).forEach(([k, v]) => html.style.setProperty(k, v));
@@ -253,7 +264,7 @@ export function applyDynamicCoverTokens() {
                 responseType: 'blob',
                 timeout: 6000,
                 onload(res) {
-                    if (res && res.response instanceof Blob) {
+                    if (res && res.status >= 200 && res.status < 300 && res.response instanceof Blob && res.response.size > 0) {
                         try {
                             const objUrl = URL.createObjectURL(res.response);
                             sampleFromUrl(objUrl, true, finishWithFallback);

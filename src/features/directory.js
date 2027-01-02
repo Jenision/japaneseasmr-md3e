@@ -167,7 +167,7 @@ export function enhanceExtendedSearchPage() {
             </div>
         </div>
     `;
-    controls.appendChild(buildDirQuickNav('home'));
+    controls.appendChild(buildDirQuickNav(''));
 
     const frag = document.createDocumentFragment();
     frag.appendChild(controls);
@@ -469,14 +469,19 @@ export function enhanceDirectoryPage() {
     const legacyTitle = colWrapper?.querySelector(':scope > h1.page-title');
     if (legacyTitle) legacyTitle.classList.add('md3e-legacy-hidden');
 
-    const accordionCloud = clouds.find(c => c.classList.contains('ui-accordion'));
+    const accordionCloud = clouds.find(c =>
+        c.classList.contains('ui-accordion')
+        || c.classList.contains('tag-groups-accordion')
+        || Boolean(c.querySelector(':scope > h3'))
+    );
     if (accordionCloud) {
         // /tags/ page: 12 accordion groups + merge any extra tags from alphabet/kana tab clouds
         const seenHrefs = new Set();
         const groups = [];
-        accordionCloud.querySelectorAll(':scope > h3.ui-accordion-header').forEach((h3, idx) => {
+        const headers = accordionCloud.querySelectorAll(':scope > h3.ui-accordion-header, :scope > h3');
+        headers.forEach((h3, idx) => {
             const panel = h3.nextElementSibling;
-            if (!panel || !panel.classList.contains('ui-accordion-content')) return;
+            if (!panel || (!panel.classList.contains('ui-accordion-content') && panel.tagName !== 'DIV')) return;
             const rawTitle = h3.textContent.trim();
             const shortTitle = localizeTagGroupTitle(rawTitle);
             const items = [];

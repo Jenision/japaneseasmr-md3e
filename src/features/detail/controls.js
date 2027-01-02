@@ -36,7 +36,6 @@ export function mountAudioControls({ hub, postKey, workTitle, adapter, chapters 
     mini.id = 'md3e-mini-player';
     const coverSrc = findPrimaryCoverSrc();
     mini.innerHTML = `
-        ${coverSrc ? `<img class="md3e-mini-thumb" src="${coverSrc}" alt="">` : ''}
         <div class="md3e-mini-info">
             <div class="md3e-mini-title" id="md3e-mini-title"></div>
             <div class="md3e-mini-progress-track"><div class="md3e-mini-progress-fill" id="md3e-mini-fill"></div></div>
@@ -46,6 +45,15 @@ export function mountAudioControls({ hub, postKey, workTitle, adapter, chapters 
         <button type="button" class="md3e-mini-seek-btn" data-mini-seek="10">+10s</button>
         <button type="button" class="md3e-icon-btn" id="md3e-mini-back" title="回到播放器" aria-label="回到播放器">${ICONS.arrowUp}</button>
     `;
+    const attachMiniThumb = (src) => {
+        if (!src || mini.querySelector('.md3e-mini-thumb')) return;
+        const img = document.createElement('img');
+        img.className = 'md3e-mini-thumb';
+        img.src = src;
+        img.alt = '';
+        mini.prepend(img);
+    };
+    attachMiniThumb(coverSrc);
     shadow.appendChild(mini);
 
     const playBtn = bar.querySelector('#md3e-play-toggle');
@@ -68,6 +76,15 @@ export function mountAudioControls({ hub, postKey, workTitle, adapter, chapters 
     let abB = null;
     let lastSavedSec = 0;
 
+    const resetAbLoop = (silent = false) => {
+        if (abA === null && abB === null) return;
+        abA = null;
+        abB = null;
+        abBtn.classList.remove('is-active');
+        abBtn.querySelector('span').textContent = 'A-B 循环';
+        if (!silent) showSnackbar('A-B 循环已取消');
+    };
+
     const updateMiniVisibility = () => {
         const m = adapter.getActiveMedia();
         const hasStarted = Boolean(m && ((m.currentTime || 0) > 0 || !m.paused));
@@ -87,6 +104,8 @@ export function mountAudioControls({ hub, postKey, workTitle, adapter, chapters 
 
     const syncSpeedUI = (rate) => {
         const r = Number.isFinite(rate) && rate > 0 ? rate : 1.0;
+        const matchedIdx = SPEEDS.findIndex(s => Math.abs(s - r) < 0.01);
+        if (matchedIdx !== -1) speedIdx = matchedIdx;
         const formatted = Number.isInteger(r) ? `${r.toFixed(1)}x` : `${Number(r.toFixed(2))}x`;
         const labelEl = speedBtn.querySelector('span');
         if (labelEl && labelEl.textContent !== formatted) labelEl.textContent = formatted;
@@ -103,6 +122,8 @@ export function mountAudioControls({ hub, postKey, workTitle, adapter, chapters 
 
         if (dur > 0) {
             miniFill.style.width = `${Math.min(100, Math.max(0, (cur / dur) * 100))}%`;
+        } else {
+            miniFill.style.width = '0%';
         }
 
         if (abA !== null && abB !== null && cur >= abB) {
@@ -115,10 +136,21 @@ export function mountAudioControls({ hub, postKey, workTitle, adapter, chapters 
             miniTitle.textContent = nextTitle;
         }
 
-        if (cur > 15 && (!dur || cur < dur - 15) && Math.abs(cur - lastSavedSec) >= 5) {
+        if (m.ended || (dur > 30 && cur >= dur - 15)) {
+            if (lastSavedSec > 0) {
+                lastSavedSec = 0;
+                progressStore.clear(postKey);
+            }
+        } else if (cur > 15 && Math.abs(cur - lastSavedSec) >= 5) {
             lastSavedSec = cur;
             progressStore.set(postKey, cur);
         }
+    };
+
+    const onSourceChange = () => {
+        resetAbLoop(true);
+        miniFill.style.width = '0%';
+        updateMiniVisibility();
     };
 
     // Transport & Tool Controls
@@ -186,23 +218,30 @@ export function mountAudioControls({ hub, postKey, workTitle, adapter, chapters 
             abBtn.querySelector('span').textContent = `${formatTime(abA)}–${formatTime(abB)}`;
             showSnackbar(`A-B 循环已开启 (${formatTime(abA)} - ${formatTime(abB)})`);
         } else {
-            abA = null;
-            abB = null;
-            abBtn.classList.remove('is-active');
-            abBtn.querySelector('span').textContent = 'A-B 循环';
-            showSnackbar('A-B 循环已取消');
+            resetAbLoop(false);
         }
     });
 
     // Resume saved progress prompt
     const saved = progressStore.get(postKey);
     if (saved && saved.time > 15) {
+        lastSavedSec = saved.time;
         setTimeout(() => {
             showSnackbar(`上次听到 ${formatTime(saved.time)}`, '继续播放', () => {
                 const m = adapter.getActiveMedia();
-                if (m) {
-                    m.currentTime = saved.time;
+                if (!m) return;
+                const seekAndSync = () => {
+                    const target = Number.isFinite(m.duration) && m.duration > 0
+                        ? Math.min(saved.time, Math.max(0, m.duration - 1))
+                        : saved.time;
+                    m.currentTime = target;
                     syncProgress(m);
+                };
+                if (m.readyState >= 1) {
+                    seekAndSync();
+                    m.play().catch(() => {});
+                } else {
+                    m.addEventListener('loadedmetadata', seekAndSync, { once: true });
                     m.play().catch(() => {});
                 }
             }, 7000);
@@ -222,14 +261,7 @@ export function mountAudioControls({ hub, postKey, workTitle, adapter, chapters 
     // Backfill thumbnail if cover appeared late (e.g. Fotorama loaded after DOMContentLoaded)
     if (!coverSrc) {
         window.addEventListener('load', () => {
-            const lateCover = findPrimaryCoverSrc();
-            if (lateCover && !mini.querySelector('.md3e-mini-thumb')) {
-                const img = document.createElement('img');
-                img.className = 'md3e-mini-thumb';
-                img.src = lateCover;
-                img.alt = '';
-                mini.prepend(img);
-            }
+            attachMiniThumb(findPrimaryCoverSrc());
         }, { once: true });
     }
 
@@ -238,6 +270,7 @@ export function mountAudioControls({ hub, postKey, workTitle, adapter, chapters 
         syncSpeedUI,
         syncProgress,
         updateMiniVisibility,
+        onSourceChange,
         controller: {
             togglePlay: () => adapter.togglePlay(),
             seekBy: (delta) => adapter.seekBy(delta),

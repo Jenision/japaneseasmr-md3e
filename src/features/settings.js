@@ -49,7 +49,7 @@ const SHORTCUTS = [
 let fabGroupEl = null;
 let fabModeBtnEl = null;
 let settingsSheetEl = null;
-let activeSettingsTab = isDetailPage() ? 'detail' : 'global';
+let activeSettingsTab = 'global';
 
 function renderSegButtons(settingKey, options) {
     return options.map(opt =>
@@ -120,6 +120,7 @@ export function openSettingsSheet() {
 export function buildFabAndSettings() {
     const shadow = getOverlayShadow();
     if (shadow.querySelector('#md3e-fab-group')) return;
+    activeSettingsTab = isDetailPage() ? 'detail' : 'global';
 
     fabGroupEl = document.createElement('div');
     fabGroupEl.id = 'md3e-fab-group';
@@ -150,6 +151,15 @@ export function buildFabAndSettings() {
     fabGroupEl.querySelector('#md3e-fab-settings').addEventListener('click', () => {
         fabGroupEl.classList.remove('open');
         openSettingsSheet();
+    });
+
+    // Dismiss expanded FAB menu when clicking anywhere outside it
+    document.addEventListener('click', (e) => {
+        if (!fabGroupEl || !fabGroupEl.classList.contains('open')) return;
+        const path = e.composedPath ? e.composedPath() : [];
+        if (!path.includes(fabGroupEl)) {
+            fabGroupEl.classList.remove('open');
+        }
     });
 
     settingsSheetEl = document.createElement('aside');
@@ -269,10 +279,13 @@ export function setupGlobalShortcuts(getPlayerCtrl) {
             closeOverlays();
             return;
         }
+        // Never hijack browser / OS shortcuts (Alt+Left/Right, Cmd+M, Ctrl+/, etc.)
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+
         // Use composedPath()[0] so typing inside Shadow DOM inputs is properly detected
         const activeTarget = (e.composedPath && e.composedPath()[0]) || e.target;
         const tag = (activeTarget && activeTarget.tagName) ? activeTarget.tagName.toLowerCase() : '';
-        if (tag === 'input' || tag === 'textarea' || (activeTarget && activeTarget.isContentEditable)) return;
+        if (tag === 'input' || tag === 'textarea' || tag === 'select' || (activeTarget && activeTarget.isContentEditable)) return;
 
         if (e.key === '/') {
             e.preventDefault();
@@ -297,6 +310,10 @@ export function setupGlobalShortcuts(getPlayerCtrl) {
         if (inPlyr) return;
 
         if (e.code === 'Space') {
+            // Allow focused buttons/links/controls to be activated natively with Space
+            if (tag === 'button' || tag === 'a' || tag === 'summary' || (activeTarget && activeTarget.getAttribute?.('role') === 'button')) {
+                return;
+            }
             e.preventDefault();
             ctrl.togglePlay();
         } else if (e.key === 'ArrowLeft') {

@@ -41,17 +41,26 @@ export const store = {
     }
 };
 
+const VALID_COLOR_MODES = new Set(['auto', 'light', 'dark']);
+const VALID_GLOBAL_PALETTES = new Set(['sakura', 'lavender', 'matcha', 'cobalt']);
+const VALID_DETAIL_PALETTES = new Set(['dynamic', 'sakura', 'lavender', 'matcha', 'cobalt']);
+const VALID_DENSITIES = new Set(['comfortable', 'compact', 'list']);
+
 export function migrateSettings(raw) {
     const base = (raw && typeof raw === 'object') ? raw : {};
-    const merged = { ...DEFAULT_SETTINGS, ...base };
-    // Migrate v1.0.0 single-scope keys if present
-    if (base.colorMode && !base.globalColorMode) {
-        merged.globalColorMode = base.colorMode;
-    }
-    if (base.palette && !base.globalPalette) {
-        merged.globalPalette = base.palette === 'dynamic' ? 'sakura' : base.palette;
-    }
-    return merged;
+    const rawGlobalMode = base.globalColorMode ?? base.colorMode;
+    const rawGlobalPalette = base.globalPalette ?? (base.palette === 'dynamic' ? 'sakura' : base.palette);
+
+    return {
+        globalColorMode: VALID_COLOR_MODES.has(rawGlobalMode) ? rawGlobalMode : DEFAULT_SETTINGS.globalColorMode,
+        globalPalette: VALID_GLOBAL_PALETTES.has(rawGlobalPalette) ? rawGlobalPalette : DEFAULT_SETTINGS.globalPalette,
+        detailUseSeparate: typeof base.detailUseSeparate === 'boolean' ? base.detailUseSeparate : DEFAULT_SETTINGS.detailUseSeparate,
+        detailColorMode: VALID_COLOR_MODES.has(base.detailColorMode) ? base.detailColorMode : DEFAULT_SETTINGS.detailColorMode,
+        detailPalette: VALID_DETAIL_PALETTES.has(base.detailPalette) ? base.detailPalette : DEFAULT_SETTINGS.detailPalette,
+        density: VALID_DENSITIES.has(base.density) ? base.density : DEFAULT_SETTINGS.density,
+        hideAds: typeof base.hideAds === 'boolean' ? base.hideAds : DEFAULT_SETTINGS.hideAds,
+        autoPlayOnChapter: typeof base.autoPlayOnChapter === 'boolean' ? base.autoPlayOnChapter : DEFAULT_SETTINGS.autoPlayOnChapter
+    };
 }
 
 let currentSettings = migrateSettings(store.get('settings', {}));
@@ -67,7 +76,7 @@ export function onSettingsChange(listener) {
 }
 
 export function saveSettings(patch) {
-    currentSettings = { ...currentSettings, ...patch };
+    currentSettings = migrateSettings({ ...currentSettings, ...patch });
     store.set('settings', currentSettings);
     settingsListeners.forEach((fn) => {
         try { fn(currentSettings, patch); } catch (_) { /* ignore */ }
@@ -106,6 +115,14 @@ export function createLruStore(storageKey, maxEntries = 100, backingStore = stor
             const map = readMap();
             map[id] = { ...payload, updated: Date.now() };
             writeMap(map);
+        },
+        remove(id) {
+            if (!id) return;
+            const map = readMap();
+            if (Object.prototype.hasOwnProperty.call(map, id)) {
+                delete map[id];
+                writeMap(map);
+            }
         }
     };
 }
@@ -123,6 +140,13 @@ export const progressStore = {
     },
     set(postKey, timeSec) {
         progressLru.set(postKey, { time: Math.floor(timeSec) });
+    },
+    clear(postKey) {
+        if (!postKey) return;
+        progressLru.remove(postKey);
+        if (store.get('progress_' + postKey, null) !== null) {
+            store.set('progress_' + postKey, null);
+        }
     }
 };
 

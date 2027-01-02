@@ -106,7 +106,11 @@ html[data-md3e-theme="light"][data-md3e-palette="lavender"] {
   --md-sys-color-surface-container-high: #ebe6ee;
   --md-sys-color-surface-container-highest: #e6e0e9;
   --md-sys-color-on-surface: #1d1b20;
+  --md-sys-color-on-surface-variant: #49454f;
   --md-sys-color-outline-variant: #cac4d0;
+  --md-sys-color-inverse-surface: #322f35;
+  --md-sys-color-inverse-on-surface: #f5eff7;
+  --md-sys-color-inverse-primary: #cfbcff;
 }
 html[data-md3e-theme="dark"][data-md3e-palette="lavender"] {
   --md-sys-color-primary: #cfbcff;
@@ -124,6 +128,9 @@ html[data-md3e-theme="dark"][data-md3e-palette="lavender"] {
   --md-sys-color-on-surface: #e6e1e5;
   --md-sys-color-on-surface-variant: #cac4d0;
   --md-sys-color-outline-variant: #49454f;
+  --md-sys-color-inverse-surface: #e6e1e5;
+  --md-sys-color-inverse-on-surface: #322f35;
+  --md-sys-color-inverse-primary: #6750a4;
 }
 
 /* Palette 3: Matcha Sage */
@@ -140,7 +147,11 @@ html[data-md3e-theme="light"][data-md3e-palette="matcha"] {
   --md-sys-color-surface-container-high: #e3e9e4;
   --md-sys-color-surface-container-highest: #dde4df;
   --md-sys-color-on-surface: #171d19;
+  --md-sys-color-on-surface-variant: #404943;
   --md-sys-color-outline-variant: #bfc9c1;
+  --md-sys-color-inverse-surface: #2c322e;
+  --md-sys-color-inverse-on-surface: #ecf2ed;
+  --md-sys-color-inverse-primary: #9bd4b7;
 }
 html[data-md3e-theme="dark"][data-md3e-palette="matcha"] {
   --md-sys-color-primary: #9bd4b7;
@@ -158,6 +169,9 @@ html[data-md3e-theme="dark"][data-md3e-palette="matcha"] {
   --md-sys-color-on-surface: #dfe4df;
   --md-sys-color-on-surface-variant: #bfc9c1;
   --md-sys-color-outline-variant: #404943;
+  --md-sys-color-inverse-surface: #dfe4df;
+  --md-sys-color-inverse-on-surface: #2c322e;
+  --md-sys-color-inverse-primary: #2d6a4f;
 }
 
 /* Palette 4: Ocean Cobalt */
@@ -174,7 +188,11 @@ html[data-md3e-theme="light"][data-md3e-palette="cobalt"] {
   --md-sys-color-surface-container-high: #e6e8ef;
   --md-sys-color-surface-container-highest: #e1e2e9;
   --md-sys-color-on-surface: #191b22;
+  --md-sys-color-on-surface-variant: #44474f;
   --md-sys-color-outline-variant: #c4c6d0;
+  --md-sys-color-inverse-surface: #2e3038;
+  --md-sys-color-inverse-on-surface: #eff0f7;
+  --md-sys-color-inverse-primary: #adc6ff;
 }
 html[data-md3e-theme="dark"][data-md3e-palette="cobalt"] {
   --md-sys-color-primary: #adc6ff;
@@ -192,9 +210,15 @@ html[data-md3e-theme="dark"][data-md3e-palette="cobalt"] {
   --md-sys-color-on-surface: #e2e2e9;
   --md-sys-color-on-surface-variant: #c4c6d0;
   --md-sys-color-outline-variant: #44474f;
+  --md-sys-color-inverse-surface: #e2e2e9;
+  --md-sys-color-inverse-on-surface: #2e3038;
+  --md-sys-color-inverse-primary: #1a5fc1;
 }
 
 /* Early Anti-FOUC Surface & Legacy Chrome / Ad Suppression */
+html[data-md3e-theme] {
+  scrollbar-gutter: stable;
+}
 html[data-md3e-theme],
 html[data-md3e-theme] body {
   background-color: var(--md-sys-color-surface) !important;

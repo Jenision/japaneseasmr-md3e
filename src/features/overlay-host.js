@@ -128,15 +128,24 @@ export function openLightbox(src) {
 export function bindSwipeDismiss(targets, direction, onDismiss, guardFn) {
     let startX = 0;
     let startY = 0;
+    let tracking = false;
     const list = Array.isArray(targets) ? targets.filter(Boolean) : [targets].filter(Boolean);
     list.forEach((el) => {
         el.addEventListener('touchstart', (e) => {
             if (e.touches && e.touches.length === 1) {
+                tracking = true;
                 startX = e.touches[0].clientX;
                 startY = e.touches[0].clientY;
+            } else {
+                tracking = false;
             }
         }, { passive: true });
+        el.addEventListener('touchcancel', () => {
+            tracking = false;
+        }, { passive: true });
         el.addEventListener('touchend', (e) => {
+            if (!tracking) return;
+            tracking = false;
             if (!e.changedTouches || !e.changedTouches.length) return;
             if (guardFn && !guardFn()) return;
             const dx = e.changedTouches[0].clientX - startX;

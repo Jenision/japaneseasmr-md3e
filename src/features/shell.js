@@ -134,6 +134,7 @@ function setupSearchBar(appbar) {
             row.appendChild(del);
             row.addEventListener('click', () => {
                 input.value = term;
+                searchHistoryStore.add(term);
                 form.submit();
             });
             historyBox.appendChild(row);
@@ -187,6 +188,10 @@ export function buildAppBarAndDrawer({ onOpenSettings }) {
             return false;
         }
     };
+
+    drawerBody.querySelectorAll('.md3e-drawer-link').forEach((a) => {
+        if (isSameLink(a.getAttribute('href'))) a.classList.add('is-active');
+    });
 
     menuSections.forEach((sec) => {
         const secEl = document.createElement('div');

@@ -108,7 +108,9 @@ export function enhanceSinglePostPage() {
         hub.appendChild(dlLinks);
         dlLinks.querySelectorAll('a').forEach((a) => {
             if (!a.querySelector('svg')) {
-                a.innerHTML = `${ICONS.download}<span>${a.textContent.trim()}</span>`;
+                const label = a.textContent.trim();
+                a.innerHTML = `${ICONS.download}<span></span>`;
+                a.querySelector('span').textContent = label;
             }
             markRipple(a);
         });
@@ -133,7 +135,7 @@ export function enhanceSinglePostPage() {
             if (ui) ui.syncSpeedUI(rate);
         },
         onSourceChange: () => {
-            if (ui) ui.updateMiniVisibility();
+            if (ui) ui.onSourceChange();
         }
     });
 

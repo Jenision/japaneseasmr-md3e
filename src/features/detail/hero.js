@@ -2,6 +2,13 @@ import { ICONS } from '../../core/icons.js';
 import { copyText, extractRjCode, markRipple, promoteLazyImages } from '../../core/dom.js';
 import { openLightbox, showSnackbar } from '../overlay-host.js';
 
+export function getDlsiteWorkUrl(rjCode) {
+    const code = (rjCode || '').trim().toUpperCase();
+    if (!code) return '';
+    const section = code.startsWith('BJ') ? 'books' : (code.startsWith('VJ') ? 'pro' : 'maniax');
+    return `https://www.dlsite.com/${section}/work/=/product_id/${code}.html`;
+}
+
 function findLegacyMetadataParagraphs(entryContent) {
     let titleStrongP = null;
     let cvP = null;
@@ -106,7 +113,7 @@ export function enhanceHeroAndSections(contentCol, entryContent) {
 
             const dlsiteA = markRipple(document.createElement('a'));
             dlsiteA.className = 'md3e-action-chip';
-            dlsiteA.href = `https://www.dlsite.com/maniax/work/=/product_id/${rjCode}.html`;
+            dlsiteA.href = getDlsiteWorkUrl(rjCode);
             dlsiteA.target = '_blank';
             dlsiteA.rel = 'noopener noreferrer';
             dlsiteA.innerHTML = `${ICONS.openNew}<span>DLsite 详情</span>`;

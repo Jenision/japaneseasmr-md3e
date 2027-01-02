@@ -130,7 +130,7 @@ html[data-md3e-theme] #site-main #ilovewp-comments #commentform label {
   color: var(--md-sys-color-on-surface) !important;
   margin-bottom: 6px;
 }
-html[data-md3e-theme] #site-main #ilovewp-comments #commentform :is(textarea, input[type="text"]) {
+html[data-md3e-theme] #site-main #ilovewp-comments #commentform :is(textarea, input[type="text"], input[type="email"], input[type="url"]) {
   display: block;
   width: 100%;
   background: var(--md-sys-color-surface-container-highest) !important;
@@ -147,7 +147,7 @@ html[data-md3e-theme] #site-main #ilovewp-comments #commentform :is(textarea, in
   color: var(--md-sys-color-on-surface-variant) !important;
   opacity: 0.8;
 }
-html[data-md3e-theme] #site-main #ilovewp-comments #commentform :is(textarea, input[type="text"]):focus {
+html[data-md3e-theme] #site-main #ilovewp-comments #commentform :is(textarea, input[type="text"], input[type="email"], input[type="url"]):focus {
   border-width: 1.5px;
   border-color: var(--md-sys-color-primary);
   background: var(--md-sys-color-surface-container-lowest) !important;
@@ -173,7 +173,7 @@ html[data-md3e-theme] #site-main #ilovewp-comments #commentform :is(input[type="
 }
 
 @media (max-width: 768px) {
-  html[data-md3e-theme] #site-main #ilovewp-comments #commentform :is(textarea, input[type="text"]) {
+  html[data-md3e-theme] #site-main #ilovewp-comments #commentform :is(textarea, input[type="text"], input[type="email"], input[type="url"]) {
     font-size: 16px;
   }
 }
